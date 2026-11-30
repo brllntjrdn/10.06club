@@ -1,0 +1,3092 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>10.06 Club — Katalog, Pesan & Lacak</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #e4e4e1;
+        --card: #f3f3f1;
+        --ink: #1a1a1a;
+        --mut: #5c5c58;
+        --line: #c9c9c4;
+        --red: #c8102e;
+        --on: #fff;
+        --blue: #1d4fd8;
+        --amb: #946200;
+        --grn: #18794a;
+        --gry: #6b6b66;
+        --rc: #fbfbf8;
+        --rci: #1a1a1a;
+        --rcm: #6a6a64;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #161616;
+          --card: #222221;
+          --ink: #ecece8;
+          --mut: #a5a5a0;
+          --line: #3a3a38;
+          --red: #ff4d63;
+          --blue: #7da2ff;
+          --amb: #e8b44a;
+          --grn: #4cc98a;
+          --gry: #a5a5a0;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #161616;
+        --card: #222221;
+        --ink: #ecece8;
+        --mut: #a5a5a0;
+        --line: #3a3a38;
+        --red: #ff4d63;
+        --blue: #7da2ff;
+        --amb: #e8b44a;
+        --grn: #4cc98a;
+        --gry: #a5a5a0;
+      }
+      html {
+        height: 100%;
+        color-scheme: light dark;
+        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 96px);
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 16px/1.55 "IBM Plex Sans",
+          system-ui,
+          sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 30;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 2px;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1120px;
+        margin: auto;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font:
+          600 30px/1 "Cormorant Garamond",
+          serif;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        margin: 0 auto;
+        overflow-x: auto;
+      }
+      nav a {
+        padding: 8px 14px;
+        border-radius: 99px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      nav a:hover {
+        background: var(--card);
+      }
+      .acts {
+        display: flex;
+        gap: 8px;
+      }
+      .btn {
+        font:
+          500 15px "IBM Plex Sans",
+          sans-serif;
+        border: 1px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        padding: 9px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn.pri {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--on);
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      @media (max-width: 760px) {
+        .bar {
+          gap: 8px 12px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          margin: 0;
+        }
+        .acts {
+          margin-left: auto;
+        }
+        .btn.hide-m {
+          display: none;
+        }
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      section {
+        padding: 56px 0 8px;
+      }
+      h1,
+      h2 {
+        font:
+          600 clamp(32px, 5vw, 48px)/1.05 "Cormorant Garamond",
+          serif;
+        margin: 0 0 8px;
+      }
+      .lead {
+        color: var(--mut);
+        max-width: 60ch;
+        margin: 0 0 24px;
+      }
+      .tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      .tools input {
+        max-width: 280px;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink);
+        border-radius: 99px;
+        padding: 7px 14px;
+        font: 500 14px "IBM Plex Sans";
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 20px;
+      }
+      .pc {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .art {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+        background: #d3d3cf;
+      }
+      .art img {
+        width: 100%;
+        max-height: 380px;
+        object-fit: contain;
+        border-radius: 6px;
+      }
+      .fb {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        width: 100%;
+      }
+      .fb[hidden] {
+        display: none;
+      }
+      .art svg {
+        width: 46%;
+        height: auto;
+      }
+      .pb {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+      .pb h3 {
+        margin: 0;
+        font:
+          600 24px/1.1 "Cormorant Garamond",
+          serif;
+      }
+      .code {
+        font:
+          500 13px "IBM Plex Mono",
+          monospace;
+        color: var(--mut);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 99px;
+        border: 1px solid var(--red);
+        color: var(--red);
+        width: max-content;
+      }
+      .price {
+        font: 600 22px "IBM Plex Sans";
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .row .btn {
+        flex: 1;
+        text-align: center;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        counter-reset: s;
+      }
+      .steps li {
+        position: relative;
+        padding: 44px 14px 0 0;
+        counter-increment: s;
+        font-size: 14px;
+      }
+      .steps li::before {
+        content: counter(s);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--bg);
+        display: grid;
+        place-items: center;
+        font: 600 15px "IBM Plex Sans";
+      }
+      .steps li::after {
+        content: "";
+        position: absolute;
+        top: 15px;
+        left: 40px;
+        right: 8px;
+        border-top: 2px dashed var(--line);
+      }
+      .steps li:last-child::after {
+        display: none;
+      }
+      .steps h3 {
+        margin: 0 0 4px;
+        font: 600 16px/1.25 "IBM Plex Sans";
+      }
+      .who {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 1px 8px;
+        border-radius: 4px;
+        background: var(--line);
+        margin: 0 0 6px;
+      }
+      .steps p {
+        margin: 0 0 6px;
+        color: var(--mut);
+      }
+      .steps b {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      @media (max-width: 860px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .steps li {
+          padding: 0 0 22px 48px;
+        }
+        .steps li::after {
+          top: 36px;
+          bottom: 4px;
+          left: 15px;
+          right: auto;
+          border-top: 0;
+          border-left: 2px dashed var(--line);
+        }
+      }
+      .sched {
+        margin-top: 20px;
+        padding: 14px 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--mut);
+        font-size: 15px;
+      }
+      .trk {
+        display: grid;
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      @media (max-width: 860px) {
+        .trk {
+          grid-template-columns: 1fr;
+        }
+      }
+      .find {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .find label {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .qs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .hint {
+        font-size: 14px;
+        color: var(--mut);
+        margin-top: 14px;
+      }
+      .rc {
+        background: var(--rc);
+        color: var(--rci);
+        font:
+          400 14px/1.5 "IBM Plex Mono",
+          monospace;
+        padding: 24px 22px 8px;
+        border-radius: 4px 4px 0 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+      .rc h3 {
+        margin: 0;
+        text-align: center;
+        font:
+          600 22px "Cormorant Garamond",
+          serif;
+        letter-spacing: 0.06em;
+      }
+      .rc .c {
+        text-align: center;
+        color: var(--rcm);
+        font-size: 12px;
+      }
+      .rc hr {
+        border: 0;
+        border-top: 1px dashed #999;
+        margin: 12px 0;
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 2px 10px;
+      }
+      .kv dt {
+        color: var(--rcm);
+      }
+      .kv dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .tear {
+        height: 10px;
+        background: var(--rc);
+        mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50%/14px 100%;
+        -webkit-mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50%/14px 100%;
+      }
+      .bc {
+        display: flex;
+        height: 34px;
+        gap: 2px;
+        justify-content: center;
+        margin: 12px 0;
+      }
+      .bc i {
+        background: #1a1a1a;
+        display: block;
+      }
+      .badge {
+        display: inline-block;
+        font: 600 13px "IBM Plex Sans";
+        padding: 3px 10px;
+        border-radius: 99px;
+        border: 1.5px solid currentColor;
+      }
+      .t-wait {
+        color: var(--red);
+      }
+      .t-queue {
+        color: var(--gry);
+      }
+      .t-run {
+        color: var(--blue);
+      }
+      .t-warn {
+        color: var(--amb);
+      }
+      .t-done {
+        color: var(--grn);
+      }
+      .rc .badge.t-wait {
+        color: #b00d27;
+      }
+      .rc .badge.t-queue {
+        color: #555;
+      }
+      .rc .badge.t-run {
+        color: #1d4fd8;
+      }
+      .rc .badge.t-warn {
+        color: #8a5b00;
+      }
+      .rc .badge.t-done {
+        color: #18794a;
+      }
+      .seg {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        margin: 8px 0 4px;
+      }
+      .seg i {
+        height: 8px;
+        border-radius: 4px;
+        background: #d5d5d0;
+      }
+      .seg i.on {
+        background: currentColor;
+      }
+      .pn {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .pn h3 {
+        margin: 0 0 10px;
+        font:
+          600 20px "Cormorant Garamond",
+          serif;
+      }
+      .tl {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tl li {
+        display: grid;
+        grid-template-columns: 28px 1fr auto;
+        gap: 8px 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .tl li:last-child {
+        border: 0;
+      }
+      .tl .s {
+        font-weight: 700;
+      }
+      .tl .done .s {
+        color: var(--grn);
+      }
+      .tl .now .s {
+        color: var(--blue);
+      }
+      .tl .todo {
+        color: var(--mut);
+      }
+      .tl small {
+        display: block;
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .tl a {
+        font-size: 13px;
+        color: var(--blue);
+      }
+      .lg {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .note {
+        border-left: 3px solid var(--amb);
+        padding: 8px 12px;
+        background: var(--card);
+        border-radius: 0 8px 8px 0;
+        font-size: 14px;
+        margin: 0 0 14px;
+      }
+      .empty {
+        border: 1.5px dashed var(--line);
+        border-radius: 14px;
+        padding: 40px 24px;
+        text-align: center;
+        color: var(--mut);
+      }
+      .ux {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .ux li {
+        border-top: 2px solid var(--ink);
+        padding-top: 10px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .ux b {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      footer {
+        max-width: 1120px;
+        margin: 56px auto 40px;
+        padding: 0 20px;
+        color: var(--mut);
+        font-size: 13px;
+      }
+      dialog {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--bg);
+        color: var(--ink);
+        padding: 0;
+        width: min(520px, calc(100% - 24px));
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .dg {
+        padding: 22px;
+      }
+      .dg h2 {
+        font-size: 34px;
+      }
+      .detail-dialog {
+        width: min(760px, calc(100% - 24px));
+      }
+      .detail-content {
+        display: grid;
+        gap: 24px;
+      }
+      .detail-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 18px;
+      }
+      .detail-heading h2 {
+        margin: 0 0 8px;
+      }
+      .detail-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .detail-heading .tag {
+        margin-right: 10px;
+      }
+      .detail-price {
+        display: block;
+        margin-top: 10px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .detail-section h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+      }
+      .detail-table-wrap,
+      .size-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .detail-table,
+      .size-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .detail-table th,
+      .detail-table td,
+      .size-table th,
+      .size-table td {
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      .detail-table th,
+      .size-table th {
+        font-weight: 600;
+      }
+      .detail-table th {
+        width: 32%;
+      }
+      .muted-todo,
+      .size-note {
+        color: var(--mut);
+      }
+      .size-table th:not(:first-child),
+      .size-table td:not(:first-child) {
+        text-align: center;
+      }
+      .size-table tr.is-selected {
+        background: var(--card);
+        font-weight: 600;
+        outline: 1px solid var(--red);
+      }
+      .size-note {
+        margin: 8px 0 0;
+        font-size: 12px;
+      }
+      .maps-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .maps-status,
+      .maps-privacy {
+        display: block;
+        margin-top: 6px;
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .maps-error {
+        color: var(--red);
+      }
+      .maps-preview {
+        display: grid;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        margin-top: 12px;
+      }
+      .maps-preview[hidden] {
+        display: none;
+      }
+      .maps-preview iframe {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 200px;
+        border: 0;
+        border-radius: 8px;
+      }
+      .note-counter {
+        display: block;
+        margin-top: 4px;
+        color: var(--mut);
+        font-size: 12px;
+        text-align: right;
+      }
+      .payment-choice {
+        min-width: 0;
+        margin: 4px 0 0;
+        padding: 0;
+        border: 0;
+      }
+      .payment-choice legend {
+        margin-bottom: 8px;
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .payment-options,
+      .payment-method-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .payment-option,
+      .payment-method-card {
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      .payment-option {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        cursor: pointer;
+      }
+      .payment-option input {
+        width: auto;
+        margin: 4px 0 0;
+        accent-color: var(--red);
+      }
+      .payment-option span,
+      .payment-option small {
+        display: block;
+      }
+      .payment-option small,
+      .payment-muted {
+        margin-top: 4px;
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .payment-instructions {
+        margin: 18px 0;
+      }
+      .payment-instructions h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+      .payment-method-card.is-selected {
+        border-color: var(--red);
+        box-shadow: inset 0 0 0 1px var(--red);
+      }
+      .payment-method-card h4 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .payment-account {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .payment-account strong {
+        display: block;
+        font: 500 18px/1.35 "IBM Plex Mono", monospace;
+        letter-spacing: 0.02em;
+      }
+      .qris-demo-art {
+        display: grid;
+        width: 132px;
+        height: 132px;
+        max-width: 100%;
+        margin: 0 auto 8px;
+        place-content: center;
+        gap: 2px;
+        border: 8px solid #fff;
+        background:
+          repeating-conic-gradient(#292929 0% 25%, #f1f1ef 0% 50%) 0 0/14px 14px;
+        color: #111;
+        text-align: center;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .qris-demo-art strong {
+        padding: 3px 6px;
+        background: #fff;
+        font: 600 18px/1.2 "IBM Plex Mono", monospace;
+      }
+      .qris-demo-art span {
+        padding: 2px 4px;
+        background: #fff;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .payment-warning {
+        margin: 8px 0 0;
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .fld {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .fld label {
+        font-size: 13px;
+        color: var(--mut);
+        display: block;
+      }
+      .fld .w {
+        grid-column: 1/-1;
+      }
+      .sum {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        margin: 12px 0;
+        padding-top: 10px;
+        border-top: 1px dashed var(--line);
+      }
+      :root {
+        --bg: #f7f7f5;
+        --card: #fff;
+        --ink: #141414;
+        --mut: #6a6a67;
+        --line: #dededb;
+        --red: #c8102e;
+        --on: #fff;
+        --brand: #111;
+        --blue: #315cc8;
+        --amb: #946200;
+        --grn: #18794a;
+        --gry: #6b6b66;
+      }
+      html {
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --bg: #151515;
+          --card: #222;
+          --ink: #f0f0ed;
+          --mut: #aaa9a4;
+          --line: #393937;
+          --brand: #f4f4f1;
+          --on: #151515;
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #151515;
+        --card: #222;
+        --ink: #f0f0ed;
+        --mut: #aaa9a4;
+        --line: #393937;
+        --brand: #f4f4f1;
+        --on: #151515;
+      }
+      body {
+        background: var(--bg);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+      }
+      .announcement {
+        min-height: 30px;
+        padding: 5px 24px;
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        align-items: center;
+        gap: 12px;
+        background: #101010;
+        color: #fff;
+        font:
+          500 10px/1.3 "IBM Plex Sans",
+          sans-serif;
+        letter-spacing: 0.09em;
+        text-align: center;
+      }
+      .announcement span:first-child {
+        text-align: left;
+      }
+      .announcement a {
+        color: inherit;
+        text-align: right;
+        text-decoration: none;
+      }
+      header {
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1440px;
+        min-height: 72px;
+        padding: 12px 32px;
+        gap: 32px;
+        flex-wrap: nowrap;
+      }
+      .logo {
+        color: var(--ink);
+        font:
+          600 24px/1 "IBM Plex Sans",
+          sans-serif;
+        letter-spacing: -0.07em;
+        white-space: nowrap;
+      }
+      .logo span {
+        letter-spacing: -0.08em;
+      }
+      nav {
+        gap: clamp(14px, 2.4vw, 36px);
+      }
+      nav a {
+        padding: 8px 0;
+        border-radius: 0;
+        color: var(--ink);
+        font-size: 11px;
+        letter-spacing: 0.05em;
+      }
+      nav a:hover {
+        background: transparent;
+        color: var(--mut);
+      }
+      .acts {
+        align-items: center;
+        gap: 16px;
+      }
+      .header-search {
+        color: var(--ink);
+        font:
+          400 28px/1 "IBM Plex Sans",
+          sans-serif;
+        text-decoration: none;
+      }
+      .header-theme {
+        display: grid;
+        width: 30px;
+        height: 36px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font: 400 20px/1 "IBM Plex Sans", sans-serif;
+      }
+      .header-theme:hover {
+        color: var(--mut);
+      }
+      .btn {
+        border-color: var(--ink);
+        border-radius: 2px;
+        padding: 11px 18px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .btn.pri {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--on);
+      }
+      .btn:hover {
+        filter: opacity(0.82);
+      }
+      main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+      main > section:not(.hero):not(.benefits) {
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 88px 32px 0;
+      }
+      h1,
+      h2 {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.045em;
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--mut);
+        font:
+          600 10px/1.4 "IBM Plex Sans",
+          sans-serif;
+        letter-spacing: 0.16em;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        align-items: center;
+        gap: clamp(32px, 6vw, 92px);
+        min-height: 500px;
+        margin: 0;
+        padding: 42px max(32px, calc((100% - 1316px) / 2));
+        background: #151515;
+        color: #fff;
+      }
+      .hero-copy {
+        max-width: 540px;
+      }
+      .hero .eyebrow {
+        color: #b7b7b2;
+      }
+      .hero h1 {
+        margin: 0 0 18px;
+        font-size: clamp(42px, 6.2vw, 78px);
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+      }
+      .hero-description {
+        max-width: 390px;
+        margin: 0;
+        color: #c3c3bf;
+        font-size: 15px;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 22px;
+        margin-top: 30px;
+      }
+      .hero .btn.pri {
+        background: #fff;
+        border-color: #fff;
+        color: #111;
+      }
+      .hero-link {
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+      }
+      .hero-caption {
+        display: flex;
+        justify-content: space-between;
+        max-width: 390px;
+        margin-top: 54px;
+        padding-top: 12px;
+        border-top: 1px solid #444;
+        color: #aaa;
+        font:
+          500 10px "IBM Plex Mono",
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      .hero-visual {
+        position: relative;
+        height: min(440px, 44vw);
+        min-height: 320px;
+        overflow: hidden;
+        background: #333;
+      }
+      .hero-visual::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(15, 15, 15, 0.2),
+          transparent 55%
+        );
+        content: "";
+        pointer-events: none;
+      }
+      .hero-visual img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 54%;
+        filter: brightness(0.72) grayscale(0.55);
+      }
+      .hero-stamp {
+        position: absolute;
+        right: 18px;
+        bottom: 18px;
+        z-index: 1;
+        padding: 10px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        color: white;
+        font:
+          600 12px/1.05 "IBM Plex Sans",
+          sans-serif;
+        letter-spacing: 0.08em;
+      }
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1380px;
+        margin: auto;
+        padding: 24px 32px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+      }
+      .benefit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 4px 12px;
+        border-right: 1px solid var(--line);
+      }
+      .benefit:last-child {
+        border: 0;
+      }
+      .benefit-mark {
+        color: var(--mut);
+        font:
+          500 12px "IBM Plex Mono",
+          monospace;
+      }
+      .benefit div {
+        display: grid;
+        gap: 2px;
+      }
+      .benefit b {
+        font-size: 10px;
+        letter-spacing: 0.04em;
+      }
+      .benefit div span {
+        color: var(--mut);
+        font-size: 11px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .section-heading .eyebrow {
+        margin-bottom: 8px;
+      }
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.05;
+      }
+      .section-index {
+        color: var(--mut);
+        font:
+          500 10px "IBM Plex Mono",
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      .categories {
+        padding-bottom: 0 !important;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .category-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: clamp(230px, 26vw, 340px);
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #222;
+        color: white;
+        cursor: pointer;
+        text-align: left;
+      }
+      .category-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 350ms ease;
+      }
+      .category-card:hover img {
+        transform: scale(1.04);
+      }
+      .category-card[aria-pressed="true"] {
+        border: 0;
+        background: #222;
+        color: white;
+      }
+      .category-shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.82), transparent 72%);
+      }
+      .category-copy {
+        position: absolute;
+        inset: auto 20px 20px;
+        display: grid;
+        gap: 7px;
+      }
+      .category-copy small,
+      .category-copy > span {
+        font:
+          500 9px "IBM Plex Mono",
+          monospace;
+        letter-spacing: 0.12em;
+      }
+      .category-copy b {
+        font-size: clamp(22px, 2.6vw, 32px);
+        letter-spacing: -0.04em;
+      }
+      .category-copy > span {
+        margin-top: 4px;
+      }
+      .catalog-heading {
+        margin-bottom: 12px;
+      }
+      .lead {
+        max-width: 62ch;
+        margin-bottom: 24px;
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .tools {
+        align-items: center;
+        margin-bottom: 22px;
+      }
+      .tools input {
+        max-width: 340px;
+        min-height: 42px;
+        border-radius: 2px;
+        background: var(--card);
+      }
+      .chip {
+        border-radius: 2px;
+        padding: 10px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--on);
+      }
+      .category-card.chip {
+        padding: 0;
+        border: 0;
+      }
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px 18px;
+      }
+      .pc {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      .art {
+        height: clamp(260px, 29vw, 380px);
+        padding: 0;
+        background: var(--card);
+      }
+      .art img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 350ms ease;
+      }
+      .pc:hover .art img {
+        transform: scale(1.025);
+      }
+      .art svg {
+        max-height: 100%;
+      }
+      .pb {
+        gap: 7px;
+        padding: 16px 0 0;
+      }
+      .pb h3 {
+        font:
+          600 18px/1.25 "IBM Plex Sans",
+          sans-serif;
+      }
+      .tag {
+        padding: 4px 8px;
+        border-radius: 0;
+        font-size: 9px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .row .btn {
+        min-height: 40px;
+      }
+      .campaigns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .campaign {
+        position: relative;
+        min-height: 280px;
+        overflow: hidden;
+        background: #1b1b1b;
+        color: #fff;
+      }
+      .campaign img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+        opacity: 0.46;
+        transition: transform 350ms ease;
+      }
+      .campaign:hover img {
+        transform: scale(1.04);
+      }
+      .campaign::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.78), transparent);
+        content: "";
+      }
+      .campaign-copy {
+        position: relative;
+        z-index: 1;
+        padding: 34px;
+      }
+      .campaign-copy .eyebrow {
+        color: #d3d3d0;
+      }
+      .campaign-copy h2 {
+        margin: 0 0 22px;
+        font-size: clamp(25px, 3vw, 38px);
+        line-height: 1.02;
+      }
+      .campaign-copy a {
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+      }
+      .steps {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .steps li {
+        padding: 52px 16px 18px;
+        border-top: 1px solid var(--line);
+      }
+      .steps li::before {
+        top: 10px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: var(--on);
+        font-size: 12px;
+      }
+      .steps li::after {
+        display: none;
+      }
+      .steps h3 {
+        font-size: 14px;
+      }
+      .who {
+        border-radius: 0;
+        background: var(--line);
+        font-size: 10px;
+      }
+      .sched,
+      .pn {
+        border-radius: 0;
+      }
+      #tracking {
+        max-width: none !important;
+        margin-top: 88px !important;
+        padding: 76px max(32px, calc((100% - 1316px) / 2)) 82px !important;
+        background: #151515;
+        color: #f4f4f1;
+      }
+      #tracking h2 {
+        color: #fff;
+      }
+      #tracking .lead,
+      #tracking .hint,
+      #tracking .search-label {
+        color: #b0b0ac;
+      }
+      #tracking .search-label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      #tracking .find {
+        display: flex;
+        max-width: 560px;
+        gap: 0;
+        margin-bottom: 12px;
+      }
+      #tracking .find input {
+        flex: 1;
+        min-width: 0;
+        border-right: 0;
+        border-radius: 2px 0 0 2px;
+      }
+      #tracking .find .btn {
+        flex: 0 0 auto;
+        border-radius: 0 2px 2px 0;
+      }
+      #tracking .find .btn.pri {
+        border-color: #fff;
+        background: #fff;
+        color: #151515;
+      }
+      :root[data-theme="dark"] #tracking .find .btn.pri {
+        border-color: #111;
+        background: #111;
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) #tracking .find .btn.pri {
+          border-color: #111;
+          background: #111;
+          color: #fff;
+        }
+      }
+      #tracking .trk {
+        max-width: 1316px;
+        margin: auto;
+      }
+      #tracking .pn {
+        background: #202020;
+        border-color: #393939;
+      }
+      #tracking .item-details p {
+        margin: 8px 0;
+        color: var(--mut);
+        font-size: 13px;
+      }
+      #tracking .item-details b {
+        color: var(--ink);
+      }
+      #tracking .empty {
+        border-color: #484848;
+        color: #d4d4d0;
+      }
+      #tracking input {
+        border-radius: 2px;
+        background: #222;
+        color: #f4f4f1;
+      }
+      #ux .ux {
+        gap: 0;
+      }
+      #ux .ux li {
+        min-height: 112px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-right: 0;
+      }
+      #ux .ux li:last-child {
+        border-right: 1px solid var(--line);
+      }
+      footer {
+        max-width: none;
+        margin: 96px 0 0;
+        padding: 56px max(32px, calc((100% - 1316px) / 2)) 20px;
+        border-top: 1px solid var(--line);
+        background: var(--card);
+        color: var(--mut);
+      }
+      .footer-main {
+        display: grid;
+        grid-template-columns: minmax(260px, 2fr) 1fr 1fr;
+        gap: 48px;
+        padding-bottom: 44px;
+      }
+      .footer-brand .logo {
+        display: inline-block;
+        margin-bottom: 16px;
+      }
+      .footer-brand p {
+        max-width: 340px;
+        margin: 0 0 18px;
+        font-size: 13px;
+      }
+      .footer-contact {
+        display: grid;
+        gap: 4px;
+        color: var(--ink);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+      }
+      .footer-contact span {
+        color: var(--mut);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .footer-links {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+      }
+      .footer-links h3 {
+        margin: 4px 0 8px;
+        color: var(--ink);
+        font-size: 10px;
+        letter-spacing: 0.1em;
+      }
+      .footer-links a,
+      .footer-bottom a {
+        color: var(--mut);
+        font-size: 12px;
+        text-decoration: none;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font:
+          500 9px "IBM Plex Mono",
+          monospace;
+        letter-spacing: 0.06em;
+      }
+      .dg {
+        padding: 28px;
+      }
+      .dg h2 {
+        font-size: 30px;
+      }
+      @media (max-width: 900px) {
+        .bar {
+          gap: 20px;
+          padding-inline: 22px;
+        }
+        nav {
+          order: 0;
+          width: auto;
+          margin: 0 auto;
+          gap: 14px;
+        }
+        nav a {
+          font-size: 9px;
+        }
+        .header-search {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr 0.9fr;
+          gap: 24px;
+          min-height: 420px;
+        }
+        .hero-visual {
+          min-height: 300px;
+        }
+        .benefits {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px 0;
+        }
+        .benefit:nth-child(2) {
+          border-right: 0;
+        }
+        .steps {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .steps li {
+          padding-left: 12px;
+        }
+        .steps li::after {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .announcement {
+          grid-template-columns: 1fr auto;
+          padding-inline: 14px;
+          font-size: 8px;
+        }
+        .announcement span:nth-child(2) {
+          display: none;
+        }
+        .bar {
+          min-height: 62px;
+          flex-wrap: wrap;
+          gap: 8px 12px;
+          padding: 10px 16px;
+        }
+        .logo {
+          font-size: 21px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          margin: 0;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        nav a {
+          font-size: 8px;
+        }
+        .acts {
+          margin-left: auto;
+        }
+        .acts .btn {
+          padding: 10px 12px;
+          font-size: 9px;
+        }
+        main > section:not(.hero):not(.benefits) {
+          padding: 64px 18px 0;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 26px;
+          padding: 48px 20px 24px;
+        }
+        .hero h1 {
+          font-size: clamp(42px, 13vw, 64px);
+        }
+        .hero-caption {
+          margin-top: 28px;
+        }
+        .hero-visual {
+          height: 280px;
+          min-height: 0;
+        }
+        .benefits {
+          padding: 18px 12px;
+        }
+        .benefit {
+          justify-content: flex-start;
+          gap: 8px;
+          padding: 4px 8px;
+        }
+        .benefit-mark {
+          font-size: 10px;
+        }
+        .benefit b {
+          font-size: 8px;
+        }
+        .benefit div span {
+          font-size: 9px;
+        }
+        .section-heading {
+          align-items: start;
+        }
+        .section-index {
+          display: none;
+        }
+        .category-grid,
+        .grid,
+        .campaigns {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .category-card {
+          height: 210px;
+        }
+        .category-copy {
+          inset: auto 12px 12px;
+        }
+        .category-copy b {
+          font-size: 19px;
+        }
+        .category-copy small,
+        .category-copy > span {
+          font-size: 8px;
+        }
+        .tools {
+          gap: 7px;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .tools input {
+          flex-basis: 100%;
+          max-width: none;
+        }
+        .chip {
+          padding: 9px 10px;
+        }
+        .art {
+          height: 220px;
+        }
+        .pb h3 {
+          font-size: 15px;
+        }
+        .price {
+          font-size: 14px;
+        }
+        .pb {
+          gap: 6px;
+        }
+        .row {
+          flex-direction: column;
+        }
+        .campaign {
+          min-height: 220px;
+        }
+        .campaign-copy {
+          padding: 18px;
+        }
+        .campaign-copy h2 {
+          font-size: 23px;
+        }
+        #tracking {
+          margin-top: 64px !important;
+          padding: 60px 18px !important;
+        }
+        #tracking .trk {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        #ux .ux {
+          grid-template-columns: 1fr;
+        }
+        #ux .ux li,
+        #ux .ux li:last-child {
+          min-height: 0;
+          border-right: 1px solid var(--line);
+          border-bottom: 0;
+        }
+        #ux .ux li:last-child {
+          border-bottom: 1px solid var(--line);
+        }
+        footer {
+          margin-top: 64px;
+          padding: 42px 18px 18px;
+        }
+        .footer-main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px 20px;
+        }
+        .footer-brand {
+          grid-column: 1/-1;
+        }
+        .footer-bottom {
+          align-items: start;
+          flex-direction: column;
+        }
+        .fld {
+          grid-template-columns: 1fr;
+        }
+        .payment-options,
+        .payment-method-details {
+          grid-template-columns: 1fr;
+        }
+        .fld .w {
+          grid-column: auto;
+        }
+        .detail-dialog .dg {
+          padding: 18px;
+        }
+        .detail-heading {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+        .detail-actions .btn {
+          width: 100%;
+        }
+        .detail-table,
+        .size-table {
+          font-size: 12px;
+        }
+        .detail-table th,
+        .detail-table td,
+        .size-table th,
+        .size-table td {
+          padding: 8px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="announcement">
+      <span>10.06 CLUB</span>
+      <span>LOCAL STREETWEAR · SAME CITY, SAME DREAMS</span>
+      <a href="#katalog"
+        >TEMUKAN DROP TERBARU <span aria-hidden="true">↗</span></a
+      >
+    </div>
+    <header>
+      <div class="bar">
+        <a class="logo" href="#home" aria-label="10.06 Club"
+          >10.06<span>CLUB</span></a
+        >
+        <nav aria-label="Navigasi utama">
+          <a href="#katalog">SHOP</a>
+          <a href="#kategori">KOLEKSI</a>
+          <a href="#alur">CARA ORDER</a>
+          <a href="#tracking">LACAK PESANAN</a>
+        </nav>
+        <div class="acts">
+          <button
+            type="button"
+            class="header-theme"
+            id="themeToggle"
+            aria-label="Mode gelap"
+            aria-pressed="false"
+            title="Beralih ke mode gelap"
+          >
+            ☾
+          </button>
+          <a class="header-search" href="#q" aria-label="Cari produk">⌕</a>
+          <button class="btn pri" id="openForm">
+            ORDER SEKARANG <span id="cnt"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">BANDUNG · EST. 10.06</p>
+          <h1>SAME CITY.<br />SAME DREAMS.</h1>
+          <p class="hero-description">
+            Simbol dari cerita yang kita bangun bersama. Rilisan eksklusif
+            10.06club dibuat dengan standar karakter tinggi untuk
+            mendefinisikan budaya dan identitas
+          </p>
+          <div class="hero-actions">
+            <a class="btn pri" href="#katalog"
+              >JELAJAHI KOLEKSI <span aria-hidden="true">↗</span></a
+            >
+            <a class="hero-link" href="#alur"
+              >CARA PEMESANAN <span aria-hidden="true">↓</span></a
+            >
+          </div>
+          <div class="hero-caption">
+            <span>VOL. II — NEW ART</span>
+            <span>01 / 03</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="batch1.jpeg"
+            alt="Desain kaos 10.06 CLUB Vol II"
+            fetchpriority="high"
+          />
+          <span class="hero-stamp">10.06<br />CLUB</span>
+        </div>
+      </section>
+
+      <section class="benefits" aria-label="Keunggulan 10.06 Club">
+        <div class="benefit">
+          <span class="benefit-mark" aria-hidden="true">01</span>
+          <div><b>DESAIN LOKAL</b><span>Berangkat dari Bandung</span></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-mark" aria-hidden="true">02</span>
+          <div><b>KUALITAS PILIHAN</b><span>Nyaman untuk harian</span></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-mark" aria-hidden="true">03</span>
+          <div><b>ORDER MUDAH</b><span>Pesan langsung dari katalog</span></div>
+        </div>
+        <div class="benefit">
+          <span class="benefit-mark" aria-hidden="true">04</span>
+          <div>
+            <b>STATUS TRANSPARAN</b><span>Lacak progres pesananmu</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories" id="kategori">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PILIH GAYAMU</p>
+            <h2>SHOP BY CATEGORY</h2>
+          </div>
+          <span class="section-index">KOLEKSI 10.06 — 2026</span>
+        </div>
+        <div class="category-grid">
+          <button
+            class="category-card chip"
+            data-f="Hitam"
+            aria-pressed="false"
+          >
+            <img src="batch1.jpeg" alt="" loading="lazy" />
+            <span class="category-shade"></span>
+            <span class="category-copy"
+              ><small>01 / DARK SERIES</small><b>HITAM</b
+              ><span>LIHAT KOLEKSI ↗</span></span
+            >
+          </button>
+          <button
+            class="category-card chip"
+            data-f="Putih"
+            aria-pressed="false"
+          >
+            <img src="batch2.jpeg" alt="" loading="lazy" />
+            <span class="category-shade"></span>
+            <span class="category-copy"
+              ><small>02 / LIGHT SERIES</small><b>PUTIH</b
+              ><span>LIHAT KOLEKSI ↗</span></span
+            >
+          </button>
+          <button class="category-card chip" data-f="po" aria-pressed="false">
+            <img src="batch3.jpeg" alt="" loading="lazy" />
+            <span class="category-shade"></span>
+            <span class="category-copy"
+              ><small>03 / LIMITED RELEASE</small><b>PRE-ORDER</b
+              ><span>LIHAT KOLEKSI ↗</span></span
+            >
+          </button>
+        </div>
+      </section>
+
+      <section id="katalog">
+        <div class="section-heading catalog-heading">
+          <div>
+            <p class="eyebrow">DIRANCANG UNTUK DIPAKAI</p>
+            <h2>THE LATEST DROP</h2>
+          </div>
+          <span class="section-index">KATALOG / 01—03</span>
+        </div>
+        <p class="lead">
+          Pilih desain, tentukan ukuran, lalu pesan. Setiap pesanan mendapat
+          kode yang bisa dilacak kapan saja.
+        </p>
+        <div class="tools">
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari nama atau kode produk"
+            aria-label="Cari produk"
+          />
+          <button class="chip" data-f="all" aria-pressed="true">Semua</button
+          ><button class="chip" data-f="po" aria-pressed="false">
+            Pre-Order</button
+          ><button class="chip" data-f="Hitam" aria-pressed="false">
+            Hitam</button
+          ><button class="chip" data-f="Putih" aria-pressed="false">
+            Putih
+          </button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p id="none" class="empty" hidden>
+          Tidak ada produk yang cocok. Coba kata kunci lain atau pilih “Semua”.
+        </p>
+      </section>
+
+      <section class="campaigns" aria-label="Pilihan koleksi">
+        <article class="campaign campaign-dark">
+          <img src="batch1.jpeg" alt="" loading="lazy" />
+          <div class="campaign-copy">
+            <p class="eyebrow">RILISAN BARU</p>
+            <h2>VOL. II<br />NEW ART.</h2>
+            <a href="#katalog"
+              >JELAJAHI DROP <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </article>
+        <article class="campaign campaign-light">
+          <img src="batch3.jpeg" alt="" loading="lazy" />
+          <div class="campaign-copy">
+            <p class="eyebrow">PRE-ORDER</p>
+            <h2>BRING BACK<br />OUR GLORY.</h2>
+            <a href="#katalog"
+              >LIHAT DETAIL <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section id="alur">
+        <h2>Alur pemesanan</h2>
+        <p class="lead">
+          Lima langkah dari format order sampai paket diterima. Estimasi selesai
+          produksi dihitung otomatis dari waktu order.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Kirim format order</h3>
+            <span class="who">Pelanggan</span>
+            <p>
+              Isi Nama, Varian, Ukuran, Jumlah, Alamat lewat Form Order atau
+              WhatsApp.
+            </p>
+            <p><b>Dokumen:</b> format order</p>
+          </li>
+          <li>
+            <h3>Bayar & kirim bukti transfer</h3>
+            <span class="who">Pelanggan → Admin</span>
+            <p>
+              Admin memeriksa bukti transfer. Status pembayaran: Lunas, DP, atau
+              Menunggu Pembayaran.
+            </p>
+            <p><b>Dokumen:</b> bukti transfer</p>
+          </li>
+          <li>
+            <h3>Terima Kode Order & jadwal</h3>
+            <span class="who">Admin</span>
+            <p>
+              Pembayaran valid, pesanan resmi masuk produksi. Kode dan jadwal
+              tertulis dikirim via WhatsApp.
+            </p>
+            <p><b>Dokumen:</b> Kode Order, jadwal produksi</p>
+          </li>
+          <li>
+            <h3>Produksi & pantau</h3>
+            <span class="who">Tim produksi → Admin</span>
+            <p>
+              Status naik dari Antrean Desain, Proses Sablon, ke QC & Finishing.
+              Tiap tahap berstempel waktu dan foto bukti.
+            </p>
+            <p><b>Dokumen:</b> foto desain, sablon, QC & packing</p>
+          </li>
+          <li>
+            <h3>Dikirim & konfirmasi terima</h3>
+            <span class="who">Admin → Pelanggan</span>
+            <p>
+              Ekspedisi, nomor resi, dan estimasi tiba dikirim. Setelah paket
+              diterima, status menjadi Selesai.
+            </p>
+            <p><b>Dokumen:</b> nomor resi</p>
+          </li>
+        </ol>
+        <div class="sched">
+          Jadwal produksi standar: Desain (1 hari) → Sablon (2–3 hari) → QC &
+          Packing (1 hari). Estimasi selesai: 4 hari setelah order.
+        </div>
+      </section>
+
+      <section id="tracking">
+        <h2>Tracking pesanan</h2>
+        <p class="lead">
+          Cari pesanan dengan nama lengkap, nomor HP/WhatsApp, atau kode order
+          untuk melihat struk, detail barang, dan status terkini.
+        </p>
+        <div class="trk">
+          <div>
+            <label class="search-label" for="track-query">
+              Nama pemesan, nomor HP/WhatsApp, atau kode order
+            </label>
+            <form class="find" id="find">
+              <input
+                id="track-query"
+                name="query"
+                type="search"
+                placeholder="Contoh: Budi Santoso, 0812..., atau PO-20261130-001"
+                aria-label="Nama pemesan, nomor HP/WhatsApp, atau kode order"
+                autocomplete="off"
+                required
+              />
+              <button class="btn pri" type="submit">CARI</button>
+            </form>
+            <div class="qs" id="qs">Coba cepat:</div>
+            <p class="hint">
+              Gunakan nama lengkap persis seperti saat memesan. Nomor HP,
+              alamat, dan data pembayaran tidak ditampilkan.
+            </p>
+          </div>
+          <div id="res"></div>
+        </div>
+      </section>
+
+      <section id="ux" style="padding-bottom: 0">
+        <h2>Filosofi 10.06club</h2>
+        <ul class="ux">
+          <li>
+            <b>Lahir di Bandung</b>Berangkat dari kultur jalanan, komunitas, dan
+            energi kota yang sama—tempat ide-ide segar bermula.
+          </li>
+          <li>
+            <b>Eksklusif & Terbatas</b>Dirancang dalam jumlah terbatas untuk
+            menjaga keaslian, karakter, dan nilai eksklusif di setiap rilisan.
+          </li>
+          <li>
+            <b>Transparansi Penuh</b>Dari meja desain hingga pengiriman, setiap
+            tahap pesanan dapat dipantau secara terbuka dan akurat.
+          </li>
+          <li>
+            <b>Kenyamanan Harian</b>Material pilihan dan potongan fungsional
+            yang dibuat bukan sekadar tren, tapi seragam untuk dipakai setiap
+            hari.
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="logo" href="#home">10.06<span>CLUB</span></a>
+          <p>
+            Katalog dan pemesanan 10.06 CLUB. Pesanan baru disimpan ke Google
+            Sheets setelah integrasi diaktifkan.
+          </p>
+          <a class="footer-contact" href="https://wa.me/6285930131553">
+            HUBUNGI ADMIN <span>0859-3013-1553</span>
+          </a>
+        </div>
+        <div class="footer-links">
+          <h3>SHOP</h3>
+          <a href="#katalog">Semua produk</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#alur">Cara order</a>
+        </div>
+        <div class="footer-links">
+          <h3>BANTUAN</h3>
+          <a href="#tracking">Lacak pesanan</a>
+          <a href="#alur">Alur pemesanan</a>
+          <a href="https://wa.me/6285930131553">Hubungi admin</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 10.06 CLUB. ALL RIGHTS RESERVED.</span>
+        <a href="#home">KEMBALI KE ATAS ↑</a>
+      </div>
+    </footer>
+
+    <dialog id="dlg"><div class="dg" id="dgc"></div></dialog>
+
+    <script>
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
+      const currentTheme = () =>
+        document.documentElement.dataset.theme ||
+        (prefersDarkMode.matches ? "dark" : "light");
+      function syncThemeToggle() {
+        const isDark = currentTheme() === "dark";
+        const toggle = $("#themeToggle");
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+        toggle.textContent = isDark ? "☀" : "☾";
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute(
+          "aria-label",
+          isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap",
+        );
+        toggle.title = isDark
+          ? "Beralih ke mode terang"
+          : "Beralih ke mode gelap";
+      }
+      $("#themeToggle").onclick = () => {
+        document.documentElement.dataset.theme =
+          currentTheme() === "dark" ? "light" : "dark";
+        syncThemeToggle();
+      };
+      syncThemeToggle();
+      const SZ = ["S", "M", "L", "XL", "XXL"],
+        SZ4 = ["S", "M", "L", "XL", "XXL", "3XL", "4XL"];
+      const P = [
+        {
+          id: "VOL-II",
+          img: "batch1.jpeg",
+          design: "Vol II",
+          n: "T-Shirt Vol II",
+          c: "Hitam",
+          price: 110000,
+          tag: "Rilis baru",
+          po: 0,
+          sz: SZ,
+          spec: "Cotton Combed 20s, potongan jatuh dan kokoh di badan. Tekstur lembut, warna solid.",
+          ex: "Bonus ziplok dan stiker",
+          bk: "Grafiti merah “10.06 CLUB” di punggung, logo kecil di dada.",
+          f: "#1c1c1c",
+          ink: "#d3182f",
+          fr: "10.06",
+          bt: "10.06|CLUB",
+          detail: {
+            bahan: "Cotton Combed 20s",
+            komposisi: "100% Katun (Serat Alami)",
+            gramasi: "190 – 210 gsm (Tebal & tidak menerawang)",
+            fit: "Regular Fit",
+            kerah: "O-Neck / Round Neck (Rib Spandex 2–2,5 cm)",
+            lengan: "Lengan Pendek",
+            jahitan:
+              "Rantai (bahu), Overdeck 3 jarum (lengan & bawah), Obras rapi",
+            sablon: "Plastisol",
+            perawatan:
+              "Cuci dengan air dingin, balik kaos saat mencuci & menyetrika, hindari pemutih, jangan setrika langsung di atas sablon",
+          },
+        },
+        {
+          id: "X.06",
+          img: "batch2.jpeg",
+          design: "X.06CLUB",
+          n: "X.06CLUB",
+          c: "Putih",
+          price: null,
+          tag: "Harga menyusul",
+          po: 0,
+          sz: SZ,
+          spec: "Kaos putih, tulisan blackletter abu-abu di dada.",
+          ex: "Belum ada info bonus",
+          bk: "Lambang dua singa dengan perisai di punggung.",
+          f: "#f4f4f2",
+          ink: "#8b8b88",
+          fr: "X.06CLUB",
+          bt: "LAMBANG",
+          detail: {
+            bahan: "Cotton Combed 20s",
+            komposisi: "100% Katun (Serat Alami)",
+            gramasi: "190 – 210 gsm (Tebal & tidak menerawang)",
+            fit: "Regular Fit",
+            kerah: "O-Neck / Round Neck (Rib Spandex 2–2,5 cm)",
+            lengan: "Lengan Pendek",
+            jahitan:
+              "Rantai (bahu), Overdeck 3 jarum (lengan & bawah), Obras rapi",
+            sablon: "Plastisol",
+            perawatan:
+              "Cuci dengan air dingin, balik kaos saat mencuci & menyetrika, hindari pemutih, jangan setrika langsung di atas sablon",
+          },
+        },
+        {
+          id: "LADS-PO",
+          img: "batch3.jpeg",
+          design: "Ladsclub",
+          n: "Tshirt 10.06 Ladsclub",
+          c: "Putih",
+          price: 125000,
+          tag: "Pre-Order",
+          po: 1,
+          sz: SZ4,
+          spec: "Cotton Combed 24s. Ukuran ready S sampai 4XL.",
+          ex: "Gratis 2 stiker",
+          bk: "Tulisan “Bring Back Our Glory” dengan gambar harimau.",
+          f: "#f4f4f2",
+          ink: "#16203f",
+          fr: "✕",
+          bt: "BRING BACK|OUR GLORY",
+          detail: {
+            bahan: "Cotton Combed 20s",
+            komposisi: "100% Katun (Serat Alami)",
+            gramasi: "190 – 210 gsm (Tebal & tidak menerawang)",
+            fit: "Regular Fit",
+            kerah: "O-Neck / Round Neck (Rib Spandex 2–2,5 cm)",
+            lengan: "Lengan Pendek",
+            jahitan:
+              "Rantai (bahu), Overdeck 3 jarum (lengan & bawah), Obras rapi",
+            sablon: "Puff",
+            perawatan:
+              "Cuci dengan air dingin, balik kaos saat mencuci & menyetrika, hindari pemutih, jangan setrika langsung di atas sablon",
+          },
+        },
+      ];
+      const SIZE_CHART = {
+        unit: "inci", // TODO verifikasi satuan
+        cols: ["Lebar", "Panjang"],
+        rows: [
+          ["S", 21, 25.5],
+          ["M", 22, 26.5],
+          ["L", 23, 27.5],
+          ["XL", 24, 28.5],
+          ["2XL", 25, 29.5],
+        ],
+      };
+      /* ===== INTEGRASI EXCEL (Google Sheets via Apps Script) =====
+   Isi API dengan URL web app (.../exec). Kosongkan untuk mode demo. */
+      const API = "/api/orders";
+      const BANK_TRANSFER = {
+        bank: "BCA",
+        account: "6395493195",
+        holder: "BRILLIANT JORDAN",
+      };
+      let made = 0;
+      const normalizeName = (value) =>
+        value.trim().toLowerCase().replace(/\s+/g, " ");
+      const normalizePhone = (value) => {
+        let digits = value.replace(/\D/g, "");
+        if (digits.startsWith("62")) digits = "0" + digits.slice(2);
+        else if (digits.startsWith("8")) digits = "0" + digits;
+        return digits;
+      };
+      async function getOrder(k) {
+        if (!API) return O[k] || null;
+        const r = await fetch(API + "?kode=" + encodeURIComponent(k));
+        if (!r.ok) throw new Error("Server tidak merespons.");
+        const j = await r.json();
+        return j.ok ? j.o : null;
+      }
+      async function findOrders(query) {
+        const search = query.trim();
+        const code = search.toUpperCase();
+        if (/^PO-[A-Z0-9-]+$/.test(code)) return [code];
+
+        if (!API) {
+          const code = Object.keys(O).find(
+            (k) => k.toUpperCase() === search.toUpperCase(),
+          );
+          if (code) return [code];
+          const searchName = normalizeName(search);
+          const searchPhone = normalizePhone(search);
+          const phoneQuery =
+            /^[\d+\s().-]+$/.test(search) &&
+            searchPhone.length > 0 &&
+            searchPhone.length <= 15;
+          return Object.keys(O).filter(
+            (k) =>
+              normalizeName(O[k].customerName || "") === searchName ||
+              (phoneQuery &&
+                normalizePhone(O[k].whatsapp || "") === searchPhone),
+          );
+        }
+        const r = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "lookup", query: search }),
+        });
+        if (!r.ok) throw new Error("Server tidak merespons.");
+        const j = await r.json();
+        if (!j.ok) {
+          const message = String(j.err || "Pencarian pesanan gagal.");
+          if (message.startsWith("Data wajib belum lengkap:")) {
+            throw new Error(
+              "Apps Script masih memakai versi lama. Perbarui Code.gs dan deploy sebagai New version untuk mencari dengan nama atau nomor HP.",
+            );
+          }
+          throw new Error(message);
+        }
+        return j.kodes || [];
+      }
+      async function createOrder(d, q, item, est) {
+        if (!API) {
+          const k = "PO-" + String(Object.keys(O).length + 1).padStart(3, "0"),
+            now = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4)
+              .toISOString()
+              .slice(0, 16);
+          O[k] = {
+            nm: mask(d.nama, d.kota.trim()),
+            customerName: d.nama,
+            whatsapp: d.wa,
+            item,
+            product: q.n,
+            qty: Number(d.jumlah) || 1,
+            unitPrice: q.price || 0,
+            total: (q.price || 0) * (Number(d.jumlah) || 1),
+            E: 0,
+            t: [now, null, null, null, null, null],
+            p: [0, 0, 0],
+            est,
+          };
+          return k;
+        }
+        const r = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify(d),
+        });
+        if (!r.ok) throw new Error("Server tidak merespons.");
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.err || "Data ditolak server.");
+        return j.kode;
+      }
+      const rp = (n) => "Rp" + n.toLocaleString("id-ID");
+      const escapeHTML = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      function paymentDetailsMarkup(method, amount) {
+        const isBankSelected = method === "Transfer Bank BCA";
+        const amountText =
+          amount == null
+            ? "Nominal pembayaran akan dikonfirmasi admin."
+            : `Nominal transfer: <b>${rp(amount)}</b>`;
+        return `<section class="payment-instructions" aria-labelledby="payment-title">
+          <h3 id="payment-title">Cara Pembayaran</h3>
+          <p class="payment-muted">Metode pilihan: <b>${escapeHTML(method)}</b></p>
+          <div class="payment-method-details">
+            <article class="payment-method-card ${isBankSelected ? "is-selected" : ""}">
+              <h4>Transfer Bank ${escapeHTML(BANK_TRANSFER.bank)}</h4>
+              <p class="payment-account">Nomor rekening<strong>${escapeHTML(BANK_TRANSFER.account)}</strong>Atas nama ${escapeHTML(BANK_TRANSFER.holder)}</p>
+              <p class="payment-muted">${amountText}</p>
+            </article>
+            <article class="payment-method-card ${isBankSelected ? "" : "is-selected"}">
+              <h4>QRIS (Demo)</h4>
+              <div class="qris-demo-art" role="img" aria-label="Ilustrasi QRIS demo yang tidak dapat digunakan untuk membayar">
+                <strong>QRIS</strong><span>DEMO · NONAKTIF</span>
+              </div>
+              <p class="payment-warning">Dummy saja. Jangan dipindai atau digunakan untuk pembayaran.</p>
+            </article>
+          </div>
+          ${isBankSelected ? "" : `<p class="payment-warning">QRIS belum aktif. Silakan transfer ke rekening BCA atau hubungi admin sebelum membayar.</p>`}
+        </section>`;
+      }
+      function sizeChartTable(selectedSize = "") {
+        const selected = selectedSize === "XXL" ? "2XL" : selectedSize;
+        return `<div class="size-table-wrap"><table class="size-table" aria-label="Panduan ukuran dalam ${escapeHTML(SIZE_CHART.unit)}"><thead><tr><th>Ukuran</th>${SIZE_CHART.cols.map((col) => `<th>${escapeHTML(col)} (${escapeHTML(SIZE_CHART.unit)})</th>`).join("")}</tr></thead><tbody>${SIZE_CHART.rows.map(([size, ...measurements]) => `<tr class="${selected === size ? "is-selected" : ""}"><th>${size}</th>${measurements.map((measurement) => `<td>${measurement}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+      function openDetails(id) {
+        const p = P.find((product) => product.id === id);
+        if (!p) return;
+        const specInfo = [
+          ["Bahan", "bahan"],
+          ["Komposisi", "komposisi"],
+          ["Gramasi", "gramasi"],
+          ["Potongan (fit)", "fit"],
+          ["Kerah", "kerah"],
+          ["Lengan", "lengan"],
+          ["Jahitan", "jahitan"],
+          ["Sablon", "sablon"],
+          ["Perawatan", "perawatan"],
+        ];
+        $("#dgc").innerHTML = `<div class="detail-content">
+          <div class="detail-heading"><div><h2>${escapeHTML(p.n)}</h2><span class="tag">${escapeHTML(p.tag)}</span><span class="code">${escapeHTML(p.id)} · ${escapeHTML(p.c)}</span><span class="detail-price">${p.price ? rp(p.price) : "Harga menyusul"}</span></div><div class="detail-actions"><button type="button" class="btn" data-close>Tutup</button><button type="button" class="btn pri" data-order="${escapeHTML(p.id)}">Pilih untuk Dipesan</button></div></div>
+          <section class="detail-section"><h3>Spesifikasi</h3><div class="detail-table-wrap"><table class="detail-table"><tbody>${specInfo
+            .map(([label, key]) => {
+              const value = p.detail[key] || "Menyusul";
+              return `<tr><th scope="row">${label}</th><td>${value === "Menyusul" ? `<span class="muted-todo">${escapeHTML(value)}</span>` : escapeHTML(value)}</td></tr>`;
+            })
+            .join("")}</tbody></table></div></section>
+          <section class="detail-section"><h3>Panduan ukuran</h3>${sizeChartTable()}<p class="size-note">3XL dan 4XL: Tanya admin. Toleransi ukuran ±1–2 cm.</p></section>
+        </div>`;
+        $("#dlg").classList.add("detail-dialog");
+        $("#dlg").showModal();
+      }
+      $("#dgc").onclick = (e) => {
+        if (e.target.closest("[data-close]")) {
+          $("#dlg").close();
+          return;
+        }
+        const orderButton = e.target.closest("[data-order]");
+        if (orderButton) {
+          const id = orderButton.dataset.order;
+          $("#dlg").close();
+          $("#dlg").classList.remove("detail-dialog");
+          form(id);
+          return;
+        }
+      };
+      function tee(p, back) {
+        const t = (back ? p.bt : p.fr).split("|");
+        const body = t
+          .map(
+            (s, i) =>
+              `<text x="50" y="${back ? 50 + i * 13 : 46}" text-anchor="middle" font-size="${back ? (p.id === "VOL-II" ? 14 : 7) : p.fr.length > 5 ? 8 : p.id === "LADS-PO" ? 24 : 6}" font-weight="700" fill="${p.ink}" font-family="${p.id === "X.06" ? "Georgia,serif" : "IBM Plex Sans,sans-serif"}">${s}</text>`,
+          )
+          .join("");
+        return `<svg viewBox="0 0 100 110" role="img" aria-label="${p.n} ${back ? "belakang" : "depan"}"><path d="M30 8 L10 20 L2 42 L16 48 L22 40 L22 100 L78 100 L78 40 L84 48 L98 42 L90 20 L70 8 Q50 22 30 8Z" fill="${p.f}" stroke="#0003"/>${body}</svg>`;
+      }
+      let flt = "all";
+      function cards() {
+        const q = $("#q").value.toLowerCase(),
+          L = P.filter(
+            (p) =>
+              (flt === "all" || (flt === "po" ? p.po : p.c === flt)) &&
+              (p.n + p.id).toLowerCase().includes(q),
+          );
+        $("#none").hidden = !!L.length;
+        $("#grid").innerHTML = L.map(
+          (p) =>
+            `<article class="pc"><div class="art"><img src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fb" hidden>${tee(p, 0)}${tee(p, 1)}</span></div><div class="pb"><span class="tag">${p.tag}</span><h3>${p.n}</h3><span class="code">${p.id} · ${p.c} · ${p.sz[0]}–${p.sz.at(-1)}</span><div class="price">${p.price ? rp(p.price) : "Harga menyusul"}</div><div style="font-size:14px;color:var(--mut)">${p.ex}</div><div class="row"><button class="btn" data-d="${p.id}">Lihat Detail</button><button class="btn pri" data-o="${p.id}">Pilih untuk Dipesan</button></div></div></article>`,
+        ).join("");
+      }
+      $("#q").oninput = cards;
+      $$(".chip[data-f]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            flt = b.dataset.f;
+            $$(".chip[data-f]").forEach((x) =>
+              x.setAttribute("aria-pressed", x === b),
+            );
+            cards();
+          }),
+      );
+      $("#grid").onclick = (e) => {
+        const d = e.target.dataset.d,
+          o = e.target.dataset.o;
+        if (d) openDetails(d);
+        if (o) form(o);
+      };
+      $("#openForm").onclick = () => form(P[0].id);
+
+      /* data contoh dari Excel */
+      const O = {
+        "PO-001": {
+          nm: "D***s A. (Jakarta)",
+          item: "12x Oversized Tee “10.06 Classic” (XL, Putih)",
+          E: 4,
+          t: [
+            "2026-11-12T09:20",
+            "2026-11-12T16:00",
+            "2026-11-14T13:10",
+            "2026-11-15T11:45",
+            "2026-11-15T17:00",
+            null,
+          ],
+          p: [0, 1, 1],
+          est: "2026-11-16",
+          ship: "JNE · JNE8829104412",
+          arr: "2026-11-17",
+        },
+        "PO-002": {
+          nm: "R***a P. (Bandung)",
+          item: "24x Heavyweight Tee “Club Run 06” (L, Hitam)",
+          E: 2,
+          t: [
+            "2026-11-14T10:15",
+            "2026-11-15T14:30",
+            "2026-11-16T11:00",
+            null,
+            null,
+            null,
+          ],
+          p: [1, 1, 0],
+          est: "2026-11-18",
+        },
+        "PO-003": {
+          nm: "F***i M. (Surabaya)",
+          item: "45x Boxy Tee “Midnight Club” (M, Navy) + Tote Bag",
+          E: 1,
+          t: ["2026-11-16T13:05", null, null, null, null, null],
+          p: [1, 0, 0],
+          est: "2026-11-20",
+        },
+      };
+      const ST = [
+          "Menunggu status",
+          "1 - Antrean Desain",
+          "2 - Proses Sablon",
+          "3 - QC & Finishing",
+          "4 - Dikirim",
+          "5 - Selesai",
+        ],
+        TN = ["wait", "queue", "run", "warn", "run", "done"],
+        SG = [
+          "Order Masuk",
+          "Desain",
+          "Sablon",
+          "QC & Finishing",
+          "Dikirim",
+          "Diterima",
+        ];
+      const LG = [
+        "Pesanan tercatat",
+        "Tahap Desain dicatat",
+        "Masuk Proses Sablon",
+        "Masuk QC & Finishing",
+        "Diserahkan ke ekspedisi",
+        "Paket diterima",
+      ];
+      const DT = (d) =>
+        new Intl.DateTimeFormat("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+          .format(new Date(d))
+          .replace(/(\d{2})\.(\d{2})$/, "$1:$2");
+      const DD = (d) =>
+        new Intl.DateTimeFormat("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date(d));
+      const mask = (n, k) => {
+        const a = n.trim().split(/\s+/),
+          f = a[0];
+        return (
+          f[0] +
+          "***" +
+          f.at(-1) +
+          (a.length > 1 ? " " + a.at(-1)[0] + "." : "") +
+          (k ? ` (${k})` : "")
+        );
+      };
+      const days = (d) =>
+        Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d)) / 864e5);
+      function qs() {
+        $("#qs").innerHTML = API
+          ? ""
+          : "Coba cepat:" +
+            Object.keys(O)
+              .map((k) => `<button class="chip" data-k="${k}">${k}</button>`)
+              .join("");
+      }
+      $("#qs").onclick = (e) => {
+        if (e.target.dataset.k) show(e.target.dataset.k);
+      };
+      $("#find").onsubmit = async (e) => {
+        e.preventDefault();
+        const query = $("#track-query").value.trim();
+        const R = $("#res");
+        R.innerHTML = `<div class="empty">Memuat data pesanan…</div>`;
+        let kodes;
+        try {
+          kodes = await findOrders(query);
+        } catch (err) {
+          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${err.message}</div>`;
+          return;
+        }
+        if (!kodes.length) {
+          R.innerHTML = `<div class="empty"><b>Pesanan tidak ditemukan.</b><br>Coba periksa nama lengkap, nomor HP/WhatsApp, atau kode order yang dimasukkan.</div>`;
+          return;
+        }
+        if (kodes.length === 1) {
+          show(kodes[0]);
+          return;
+        }
+        R.innerHTML = `<div class="pn"><h3>Beberapa pesanan ditemukan</h3><p class="hint">Pilih kode pesanan untuk melihat struk dan detail barang.</p><div id="order-matches" class="row"></div></div>`;
+        const matches = $("#order-matches");
+        kodes.forEach((kode) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "btn";
+          button.textContent = kode;
+          button.onclick = () => show(kode);
+          matches.append(button);
+        });
+      };
+      async function show(raw) {
+        const k = raw.trim().toUpperCase();
+        const R = $("#res");
+        if (!k) {
+          R.innerHTML = `<div class="empty">Masukkan nama, nomor HP/WhatsApp, atau kode order untuk mencari pesanan.</div>`;
+          return;
+        }
+        R.innerHTML = `<div class="empty">Memuat data pesanan…</div>`;
+        let o;
+        try {
+          o = await getOrder(k);
+        } catch (err) {
+          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${err.message} Periksa koneksi lalu coba lagi.</div>`;
+          return;
+        }
+        if (!o) {
+          R.innerHTML = `<div class="empty"><b>Kode “${k.replace(/</g, "")}” tidak ditemukan.</b><br>Periksa penulisan kode (format PO-001). Kode dikirim admin lewat WhatsApp setelah order dibuat.</div>`;
+          return;
+        }
+        const E = o.E,
+          last = o.t.filter(Boolean).sort().at(-1);
+        const productInfo =
+          P.find((product) => product.n === o.product) ||
+          P.find((product) => String(o.item || "").includes(product.n));
+        const itemDetails = productInfo
+          ? `<div class="pn item-details" style="margin-top:16px"><h3>Keterangan Barang</h3><p>${productInfo.spec}</p><p><b>Detail desain:</b> ${productInfo.bk}</p><p><b>Bonus:</b> ${productInfo.ex}</p></div>`
+          : "";
+        const unitPrice = Number(o.unitPrice) || 0;
+        const total = Number(o.total) || 0;
+        const hasPriceInfo = o.unitPrice != null && o.total != null;
+        let note = "";
+        if (E === 0)
+          note = `Pesanan belum diproses. Kirim bukti transfer ke admin lewat WhatsApp agar masuk antrean desain.`;
+        else if (E < 4 && o.est && days(o.est) > 0)
+          note = `Estimasi selesai (${DD(o.est)}) sudah terlewat ${days(o.est)} hari. Produksi masih berjalan, tim sedang menanganinya.`;
+        else if (E === 4 && o.arr && days(o.arr) > 0)
+          note = `Paket melewati estimasi tiba (${DD(o.arr)}). Admin akan menghubungi lewat WhatsApp untuk konfirmasi penerimaan.`;
+        const bars = [...k]
+          .map((c) => `<i style="width:${1 + (c.charCodeAt(0) % 3)}px"></i>`)
+          .join("")
+          .repeat(3);
+        const tl = SG.map((s, j) => {
+          const cls = j < E || E === 5 ? "done" : j === E ? "now" : "todo",
+            sy = cls === "done" ? "✔" : cls === "now" ? "▶" : "○";
+          let w = o.t[j]
+            ? DT(o.t[j])
+            : j === E
+              ? E === 0
+                ? "Menunggu pembayaran"
+                : "Sedang berlangsung"
+              : "—";
+          const ph =
+            j >= 1 && j <= 3
+              ? o.p[j - 1]
+                ? `<a href="#tracking" onclick="event.preventDefault()">Lihat foto</a>`
+                : `<span>—</span>`
+              : "";
+          return `<li class="${cls}"><span class="s">${sy}</span><span>${s}<small>${w}</small></span>${ph}</li>`;
+        }).join("");
+        const lg = o.t
+          .map((t, j) => (t ? [t, LG[j]] : 0))
+          .filter(Boolean)
+          .sort()
+          .reverse()
+          .map(([t, x]) => `<li>${DT(t)} — ${x}</li>`)
+          .join("");
+        R.innerHTML = `${note ? `<p class="note">${note}</p>` : ""}<div class="rc"><h3>10.06 CLUB</h3><div class="c">STRUK PESANAN</div><hr>
+<dl class="kv"><dt>Kode</dt><dd><b>${k}</b></dd><dt>Pemesan</dt><dd>${o.nm}</dd><dt>Pesanan</dt><dd>${o.item}</dd><dt>Jumlah</dt><dd>${o.qty || "—"} pcs</dd><dt>Harga satuan</dt><dd>${hasPriceInfo ? (unitPrice ? rp(unitPrice) : "Menunggu konfirmasi admin") : "—"}</dd><dt>Total</dt><dd><b>${hasPriceInfo ? (total ? rp(total) : "Menunggu konfirmasi admin") : "—"}</b></dd><dt>Masuk</dt><dd>${DT(o.t[0])}</dd><dt>Est. selesai</dt><dd>${o.est ? DD(o.est) : "—"}</dd><dt>Pengiriman</dt><dd>${o.ship ? o.ship + (o.arr ? " · tiba " + DD(o.arr) : "") : "Resi: menunggu pengiriman"}</dd><dt>Update</dt><dd>${DT(last)}</dd></dl><hr>
+<span class="badge t-${TN[E]}">${ST[E]}</span><div class="seg t-${TN[E]}" aria-label="Progres ${E} dari 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= E ? "on" : ""}"></i>`).join("")}</div><div class="c" style="text-align:left">${Math.round((E / 5) * 100)}% selesai</div>
+<div class="bc" aria-hidden="true">${bars}</div><div class="c">TERIMA KASIH!</div></div><div class="tear"></div>
+${itemDetails}
+<div class="pn" style="margin-top:20px"><h3>Timeline</h3><ul class="tl">${tl}</ul></div>
+<div class="pn" style="margin-top:16px"><h3>Riwayat pembaruan</h3><ul class="lg">${lg}</ul></div>`;
+        history.replaceState(null, "", "#tracking");
+      }
+      function go(k) {
+        $("#dlg").close();
+        show(k);
+        qs();
+        $("#tracking").scrollIntoView();
+      }
+
+      function isValidMapsUrl(value) {
+        try {
+          const url = new URL(value);
+          const host = url.hostname.toLowerCase();
+          const validHost =
+            host === "google.com" ||
+            host === "www.google.com" ||
+            host === "maps.app.goo.gl" ||
+            host === "goo.gl";
+          const validPath =
+            host === "maps.app.goo.gl" ||
+            ((host === "google.com" ||
+              host === "www.google.com" ||
+              host === "goo.gl") &&
+              /^\/maps(?:\/|$)/i.test(url.pathname));
+          return (
+            url.protocol === "https:" &&
+            !url.port &&
+            !url.username &&
+            !url.password &&
+            validHost &&
+            validPath
+          );
+        } catch {
+          return false;
+        }
+      }
+      function createMapsUrl(value, address, city) {
+        const link = value.trim();
+        if (link) return link;
+        const query = [address.trim(), city.trim()].filter(Boolean).join(", ");
+        return query
+          ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+          : "";
+      }
+      function coordinatesFromMapsUrl(value) {
+        try {
+          const url = new URL(value);
+          const candidates = [
+            url.searchParams.get("q"),
+            url.searchParams.get("query"),
+            url.pathname,
+            url.hash,
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const match = candidates.match(
+            /(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)/,
+          );
+          if (!match) return "";
+          const latitude = Number(match[1]);
+          const longitude = Number(match[2]);
+          return Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180
+            ? `${latitude},${longitude}`
+            : "";
+        } catch {
+          return "";
+        }
+      }
+
+      /* form order */
+      function form(id) {
+        const p = P.find((x) => x.id === id);
+        if (!p) return;
+        $("#dlg").classList.remove("detail-dialog");
+        $("#dgc").innerHTML =
+          `<h2>Form Order</h2><div class="code">${escapeHTML(p.n)} · ${escapeHTML(p.c)}</div>
+<form id="of" novalidate><div class="fld"><div class="w"><label for="fp">Produk</label><select id="fp">${P.map((x) => `<option value="${escapeHTML(x.id)}" ${x.id === id ? "selected" : ""}>${escapeHTML(x.n)} (${escapeHTML(x.c)})</option>`).join("")}</select></div>
+<div><label for="fs">Ukuran</label><select id="fs"></select></div><div><label for="fq">Jumlah</label><input id="fq" type="number" min="1" value="1" required></div>
+<div class="w"><details class="size-guide"><summary>Panduan ukuran</summary><div id="size-guide-content"></div></details></div>
+<div><label for="fn">Nama lengkap</label><input id="fn" required autocomplete="name"></div><div><label for="fw">No. WhatsApp</label><input id="fw" inputmode="tel" required autocomplete="tel"></div>
+<div class="w"><label for="fk">Kota</label><input id="fk" required autocomplete="address-level2"></div><div class="w"><label for="fa">Alamat pengiriman</label><textarea id="fa" rows="2" required autocomplete="street-address"></textarea></div>
+<div class="w"><label for="fnote">Catatan untuk seller (opsional)</label><textarea id="fnote" rows="3" maxlength="300" placeholder="Contoh: mohon packing rapi, kirim setelah pukul 17.00, patokan alamat dekat minimarket."></textarea><span class="note-counter"><span id="note-count">0</span>/300 karakter</span></div>
+<div class="w maps-field"><label for="fmap">Link Google Maps (opsional)</label><input id="fmap" type="url" inputmode="url" placeholder="https://www.google.com/maps/..." aria-describedby="fmap-error geo-status">
+<span id="fmap-error" class="maps-status maps-error" role="alert"></span><div class="maps-actions"><button type="button" class="btn" id="use-location">Gunakan lokasi saya</button><button type="button" class="btn" id="open-map" disabled>Buka di Google Maps</button></div><span id="geo-status" class="maps-status" role="status"></span><span class="maps-privacy">Alamat hanya dikirim ke Google Maps untuk pratinjau.</span>
+<div id="maps-preview" class="maps-preview" hidden><iframe id="map-frame" loading="lazy" title="Pratinjau lokasi pengiriman di Google Maps" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div>
+<fieldset class="w payment-choice"><legend>Metode pembayaran</legend><div class="payment-options">
+<label class="payment-option"><input type="radio" name="payment_method" value="Transfer Bank BCA" checked required><span><b>Transfer Bank BCA</b><small>Rekening 6395493195 · a.n. BRILLIANT JORDAN</small></span></label>
+<label class="payment-option"><input type="radio" name="payment_method" value="QRIS Demo" required><span><b>QRIS Demo</b><small>Dummy, belum aktif dan tidak dapat digunakan untuk membayar.</small></span></label>
+</div></fieldset>
+<div class="sum"><span>Total</span><span id="ft"></span></div>
+<div class="row"><button type="button" class="btn" id="fc">Batal</button><button type="submit" class="btn pri">Buat Pesanan</button></div></form>`;
+        const upd = () => {
+            const q = P.find((x) => x.id === $("#fp").value);
+            $("#fs").innerHTML = q.sz
+              .map(
+                (s) =>
+                  `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`,
+              )
+              .join("");
+            updateSizeGuide();
+            tot();
+          },
+          tot = () => {
+            const q = P.find((x) => x.id === $("#fp").value);
+            $("#ft").textContent = q.price
+              ? rp(q.price * (+$("#fq").value || 1))
+              : "Dikonfirmasi admin (harga menyusul)";
+          };
+        const updateSizeGuide = () => {
+          const selected = $("#fs").value;
+          const chartSize = selected === "XXL" ? "2XL" : selected;
+          const isListed = SIZE_CHART.rows.some(([size]) => size === chartSize);
+          $("#size-guide-content").innerHTML =
+            `${sizeChartTable(selected)}<p class="size-note">${isListed ? "3XL dan 4XL: Tanya admin. " : `Ukuran ${escapeHTML(selected)}: Tanya admin untuk panduan ukuran. `}Toleransi ukuran ±1–2 cm.</p>`;
+        };
+        let previewTimer;
+        const validateMapInput = () => {
+          const input = $("#fmap");
+          const invalid =
+            input.value.trim() && !isValidMapsUrl(input.value.trim());
+          const message = invalid
+            ? "Gunakan tautan HTTPS Google Maps yang valid."
+            : "";
+          input.setCustomValidity(message);
+          $("#fmap-error").textContent = message;
+          return !invalid;
+        };
+        const updateMapPreview = () => {
+          const inputField = $("#fmap");
+          const addressField = $("#fa");
+          const cityField = $("#fk");
+          if (!inputField || !addressField || !cityField) return;
+          const input = inputField.value.trim();
+          const valid = validateMapInput();
+          const address = addressField.value.trim();
+          const city = cityField.value.trim();
+          const addressQuery = [address, city].filter(Boolean).join(", ");
+          const query =
+            (input && coordinatesFromMapsUrl(input)) || addressQuery;
+          const mapLink = createMapsUrl(input, address, city);
+          const ready = valid && query.length >= 10;
+          const preview = $("#maps-preview");
+          const openButton = $("#open-map");
+          openButton.disabled = !valid || !mapLink;
+          if (!ready) {
+            preview.hidden = true;
+            return;
+          }
+          const source = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
+          const frame = $("#map-frame");
+          if (frame.src !== source) frame.src = source;
+          preview.hidden = false;
+        };
+        const scheduleMapPreview = () => {
+          clearTimeout(previewTimer);
+          previewTimer = setTimeout(updateMapPreview, 800);
+        };
+        $("#fp").onchange = upd;
+        $("#fq").oninput = tot;
+        $("#fs").onchange = updateSizeGuide;
+        $("#fnote").oninput = () => {
+          $("#note-count").textContent = String($("#fnote").value.length);
+        };
+        $("#fmap").oninput = () => {
+          validateMapInput();
+          scheduleMapPreview();
+        };
+        $("#fa").oninput = scheduleMapPreview;
+        $("#fk").oninput = scheduleMapPreview;
+        upd();
+        $("#use-location").onclick = () => {
+          const status = $("#geo-status");
+          if (!navigator.geolocation) {
+            status.textContent = "Browser ini tidak mendukung lokasi.";
+            return;
+          }
+          const button = $("#use-location");
+          button.disabled = true;
+          status.textContent = "Mengambil lokasi…";
+          navigator.geolocation.getCurrentPosition(
+            ({ coords }) => {
+              $("#fmap").value =
+                `https://www.google.com/maps?q=${coords.latitude},${coords.longitude}`;
+              status.textContent = "Lokasi berhasil ditambahkan.";
+              validateMapInput();
+              scheduleMapPreview();
+              button.disabled = false;
+            },
+            (error) => {
+              status.textContent =
+                error.code === 1
+                  ? "Izin lokasi ditolak. Masukkan tautan Google Maps secara manual."
+                  : "Lokasi tidak berhasil diambil. Periksa izin dan coba lagi.";
+              button.disabled = false;
+            },
+            { enableHighAccuracy: true, timeout: 10000 },
+          );
+        };
+        $("#open-map").onclick = () => {
+          const url = createMapsUrl(
+            $("#fmap").value,
+            $("#fa").value,
+            $("#fk").value,
+          );
+          if (isValidMapsUrl(url)) window.open(url, "_blank", "noopener");
+        };
+        $("#fc").onclick = () => {
+          clearTimeout(previewTimer);
+          $("#dlg").close();
+        };
+        $("#of").onsubmit = async (e) => {
+          e.preventDefault();
+          const validMap = validateMapInput();
+          if (!$("#of").reportValidity() || !validMap) return;
+          const q = P.find((x) => x.id === $("#fp").value),
+            b = e.submitter,
+            est = new Date(Date.now() + 4 * 864e5).toISOString().slice(0, 10),
+            item = `${$("#fq").value}x ${q.n} (${$("#fs").value}, ${q.c})`,
+            alamat = $("#fa").value.trim(),
+            kota = $("#fk").value.trim(),
+            catatan = $("#fnote").value.trim(),
+            mapsUrl = createMapsUrl($("#fmap").value, alamat, kota),
+            paymentMethod = document.querySelector(
+              'input[name="payment_method"]:checked',
+            ).value,
+            totalAmount = q.price == null ? null : q.price * Number($("#fq").value);
+          b.disabled = true;
+          b.textContent = "Mengirim…";
+          let k;
+          try {
+            k = await createOrder(
+              {
+                nama: $("#fn").value,
+                wa: $("#fw").value,
+                kota,
+                alamat,
+                produk: q.n,
+                desain: q.design,
+                ukuran: $("#fs").value,
+                warna: q.c,
+                jumlah: +$("#fq").value,
+                catatan,
+                maps_url: mapsUrl,
+                metode_pembayaran: paymentMethod,
+              },
+              q,
+              item,
+              est,
+            );
+          } catch (err) {
+            b.disabled = false;
+            b.textContent = "Buat Pesanan";
+            let m = $("#ferr");
+            if (!m) {
+              m = document.createElement("p");
+              m.id = "ferr";
+              m.className = "note";
+              $("#of").prepend(m);
+            }
+            m.textContent =
+              "Pesanan belum terkirim. " +
+              err.message +
+              " Periksa koneksi lalu coba lagi.";
+            return;
+          }
+          $("#cnt").textContent = "(" + ++made + ")";
+          const msg = encodeURIComponent(
+            `Halo 10.06 Club, saya order ${k}: ${item}. Metode pembayaran: ${paymentMethod}.${paymentMethod === "Transfer Bank BCA" ? ` Nominal: ${totalAmount == null ? "menunggu konfirmasi admin" : rp(totalAmount)}. Bukti transfer saya lampirkan.` : " QRIS yang ditampilkan masih demo, jadi saya belum membayar. Mohon konfirmasi ke admin."} Alamat: ${alamat}, ${kota}.${catatan ? ` Catatan untuk seller: ${catatan}.` : ""}${mapsUrl ? ` Link Google Maps: ${mapsUrl}.` : ""}`,
+          );
+          const confirmationNote = catatan
+            ? `<p><b>Catatan untuk seller:</b> ${escapeHTML(catatan)}</p>`
+            : "";
+          const confirmationMap = mapsUrl
+            ? `<p><b>Google Maps:</b> <a href="${escapeHTML(mapsUrl)}" target="_blank" rel="noopener">Buka lokasi pengiriman</a></p>`
+            : "";
+          const nextPaymentStep =
+            paymentMethod === "Transfer Bank BCA"
+              ? "Setelah transfer, kirim bukti pembayaran lewat WhatsApp. Setelah admin memverifikasi, pesananmu masuk antrean desain."
+              : "QRIS yang ditampilkan masih demo dan tidak dapat digunakan untuk membayar. Hubungi admin untuk metode pembayaran yang aktif.";
+          const paymentInstructions = paymentDetailsMarkup(
+            paymentMethod,
+            totalAmount,
+          );
+          const whatsappLabel =
+            paymentMethod === "Transfer Bank BCA"
+              ? "Kirim Bukti Transfer via WhatsApp"
+              : "Konfirmasi ke Admin via WhatsApp";
+          clearTimeout(previewTimer);
+          $("#dgc").innerHTML =
+            `<h2>Pesanan dibuat</h2><p class="lead" style="margin-bottom:12px">Simpan kode ini untuk melacak pesananmu.</p><div class="rc" style="text-align:center"><div class="c">KODE ORDER</div><div style="font-size:28px;font-weight:500">${escapeHTML(k)}</div><div class="c">${escapeHTML(item)}</div></div><div class="tear"></div>
+<p style="font-size:14px;color:var(--mut)">${nextPaymentStep} Estimasi selesai ${DD(est)}.</p>
+${paymentInstructions}${confirmationNote}${confirmationMap}
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/6285930131553?text=${msg}">${whatsappLabel}</a><button class="btn pri" id="gt">Lacak Pesanan</button></div>`;
+          $("#gt").onclick = () => go(k);
+        };
+        $("#dlg").showModal();
+      }
+      cards();
+      qs();
+      show("");
+    </script>
+  </body>
+</html>
