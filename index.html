@@ -3086,6 +3086,8 @@
       let adminLoggedIn = Boolean(adminToken);
       let adminOrders = [];
       let catalogManaged = false;
+      let catalogRevision = 0;
+      let catalogLoadRequest = 0;
       let adminSelectedCode = "";
       let currentAdminView = "overview";
       let adminSyncTimer = null;
@@ -3279,6 +3281,8 @@
         };
       }
       function applyCatalog(items) {
+        catalogRevision += 1;
+        catalogLoadRequest += 1;
         const merged = catalogManaged
           ? []
           : DEFAULT_PRODUCTS.map((product) => ({ ...product }));
@@ -3328,6 +3332,8 @@
           }
           return true;
         }
+        const request = ++catalogLoadRequest;
+        const revision = catalogRevision;
         try {
           const result = await apiGet({ action: "catalog" });
           if (!result.ok || !Array.isArray(result.catalog))
@@ -3335,11 +3341,15 @@
               result.err ||
                 "Apps Script versi lama belum mendukung action catalog.",
             );
+          if (request !== catalogLoadRequest || revision !== catalogRevision)
+            return false;
           catalogManaged = Boolean(result.managed);
           applyCatalog(result.catalog);
           writeCatalogCache(result.catalog);
           return true;
         } catch (error) {
+          if (request !== catalogLoadRequest || revision !== catalogRevision)
+            return false;
           const cached = readCatalogCache();
           if (cached) {
             catalogManaged = cached.managed;
