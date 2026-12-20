@@ -854,7 +854,9 @@
       }
       .payment-account strong {
         display: block;
-        font: 500 18px/1.35 "IBM Plex Mono", monospace;
+        font:
+          500 18px/1.35 "IBM Plex Mono",
+          monospace;
         letter-spacing: 0.02em;
       }
       .qris-demo-art {
@@ -866,8 +868,8 @@
         place-content: center;
         gap: 2px;
         border: 8px solid #fff;
-        background:
-          repeating-conic-gradient(#292929 0% 25%, #f1f1ef 0% 50%) 0 0/14px 14px;
+        background: repeating-conic-gradient(#292929 0% 25%, #f1f1ef 0% 50%) 0
+          0/14px 14px;
         color: #111;
         text-align: center;
         box-shadow: 0 0 0 1px var(--line);
@@ -875,7 +877,9 @@
       .qris-demo-art strong {
         padding: 3px 6px;
         background: #fff;
-        font: 600 18px/1.2 "IBM Plex Mono", monospace;
+        font:
+          600 18px/1.2 "IBM Plex Mono",
+          monospace;
       }
       .qris-demo-art span {
         padding: 2px 4px;
@@ -1034,7 +1038,9 @@
         background: transparent;
         color: var(--ink);
         cursor: pointer;
-        font: 400 20px/1 "IBM Plex Sans", sans-serif;
+        font:
+          400 20px/1 "IBM Plex Sans",
+          sans-serif;
       }
       .header-theme:hover {
         color: var(--mut);
@@ -1637,8 +1643,7 @@
         border: 1px solid #2a2a2d;
         border-radius: 18px;
         background:
-          radial-gradient(ellipse at 18% 0, #252529 0, transparent 48%),
-          #111113;
+          radial-gradient(ellipse at 18% 0, #252529 0, transparent 48%), #111113;
         color: #f5f5f5;
         box-shadow: 0 24px 90px #000b;
       }
@@ -1655,7 +1660,9 @@
       .admin-login h2 {
         margin: 0;
         color: #fff;
-        font: 500 26px/1.1 "IBM Plex Sans", sans-serif;
+        font:
+          500 26px/1.1 "IBM Plex Sans",
+          sans-serif;
         letter-spacing: 0.14em;
         text-align: center;
       }
@@ -1731,7 +1738,9 @@
         overflow: auto;
         background: var(--admin-bg);
         color: var(--admin-text);
-        font: 400 14px/1.5 "IBM Plex Sans", sans-serif;
+        font:
+          400 14px/1.5 "IBM Plex Sans",
+          sans-serif;
       }
       .admin-app[hidden] {
         display: none;
@@ -1807,7 +1816,9 @@
       .admin-topbar h1 {
         margin: 0;
         color: #fff;
-        font: 500 clamp(25px, 4vw, 34px)/1.1 "IBM Plex Sans", sans-serif;
+        font:
+          500 clamp(25px, 4vw, 34px)/1.1 "IBM Plex Sans",
+          sans-serif;
       }
       .admin-top-actions,
       .admin-actions,
@@ -1825,7 +1836,9 @@
         background: #202024;
         color: #f1f1f2;
         padding: 8px 12px;
-        font: 500 13px "IBM Plex Sans", sans-serif;
+        font:
+          500 13px "IBM Plex Sans",
+          sans-serif;
         cursor: pointer;
       }
       .admin-app .admin-btn.primary {
@@ -1853,7 +1866,9 @@
       .admin-view h2 {
         margin: 0 0 8px;
         color: #fff;
-        font: 500 22px/1.2 "IBM Plex Sans", sans-serif;
+        font:
+          500 22px/1.2 "IBM Plex Sans",
+          sans-serif;
       }
       .admin-muted {
         color: var(--admin-muted);
@@ -1997,7 +2012,9 @@
       .admin-svg-chart .axis-label,
       .admin-svg-chart .value-label {
         fill: #a0a0a7;
-        font: 11px "IBM Plex Sans", sans-serif;
+        font:
+          11px "IBM Plex Sans",
+          sans-serif;
       }
       .admin-svg-chart .trend-area {
         fill: #d7d7e0;
@@ -2521,8 +2538,8 @@
           <h1>SAME CITY.<br />SAME DREAMS.</h1>
           <p class="hero-description">
             Simbol dari cerita yang kita bangun bersama. Rilisan eksklusif
-            10.06club dibuat dengan standar karakter tinggi untuk
-            mendefinisikan budaya dan identitas
+            10.06club dibuat dengan standar karakter tinggi untuk mendefinisikan
+            budaya dan identitas
           </p>
           <div class="hero-actions">
             <a class="btn pri" href="#katalog"
@@ -2821,40 +2838,88 @@
       <form class="admin-login" id="admin-login-form">
         <h2>10.06 CLUB</h2>
         <p class="admin-subtitle">LOGIN</p>
-        <label for="admin-username">Username
-          <input id="admin-username" name="username" autocomplete="username" required>
+        <label for="admin-username"
+          >Username
+          <input
+            id="admin-username"
+            name="username"
+            autocomplete="username"
+            required
+          />
         </label>
-        <label for="admin-password">Password
+        <label for="admin-password"
+          >Password
           <span class="admin-password">
-            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
-            <button type="button" id="admin-password-toggle" aria-label="Tampilkan password">Lihat</button>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              id="admin-password-toggle"
+              aria-label="Tampilkan password"
+            >
+              Lihat
+            </button>
           </span>
         </label>
         <p class="admin-error" id="admin-login-error" role="alert"></p>
         <button class="btn pri" type="submit">Masuk ke Dashboard</button>
-        <p class="admin-security-note">Login sisi klien bersifat dasar dan tidak melindungi rahasia. Aksi admin juga divalidasi di Apps Script; batasi akses spreadsheet dan jangan mengandalkan kredensial ini untuk data sensitif.</p>
+        <p class="admin-security-note">
+          Login sisi klien bersifat dasar dan tidak melindungi rahasia. Aksi
+          admin juga divalidasi di Apps Script; batasi akses spreadsheet dan
+          jangan mengandalkan kredensial ini untuk data sensitif.
+        </p>
       </form>
     </dialog>
     <div class="admin-app" id="admin-app" hidden>
       <aside class="admin-sidebar">
-        <div class="admin-brand"><span>10.06 CLUB <small>LOGIN</small></span><button type="button" data-admin-close aria-label="Tutup dashboard">×</button></div>
+        <div class="admin-brand">
+          <span>10.06 CLUB <small>LOGIN</small></span
+          ><button type="button" data-admin-close aria-label="Tutup dashboard">
+            ×
+          </button>
+        </div>
         <nav class="admin-nav" aria-label="Navigasi dashboard">
-          <button type="button" data-admin-view="overview" aria-current="page">Overview</button>
-          <button type="button" data-admin-view="orders">Update Pemesanan & Tracking</button>
-          <button type="button" data-admin-view="catalog">Katalog & Harga</button>
-          <button type="button" data-admin-view="settings">Pengaturan & API</button>
+          <button type="button" data-admin-view="overview" aria-current="page">
+            Overview
+          </button>
+          <button type="button" data-admin-view="orders">
+            Update Pemesanan & Tracking
+          </button>
+          <button type="button" data-admin-view="catalog">
+            Katalog & Harga
+          </button>
+          <button type="button" data-admin-view="settings">
+            Pengaturan & API
+          </button>
         </nav>
-        <p class="admin-sidebar-note">Autentikasi klien bersifat dasar. Backend Apps Script tetap wajib diperbarui dan divalidasi.</p>
-        <button type="button" class="admin-logout" id="admin-logout">Logout</button>
+        <p class="admin-sidebar-note">
+          Autentikasi klien bersifat dasar. Backend Apps Script tetap wajib
+          diperbarui dan divalidasi.
+        </p>
+        <button type="button" class="admin-logout" id="admin-logout">
+          Logout
+        </button>
       </aside>
       <main class="admin-content">
         <div class="admin-topbar">
           <h1 id="admin-page-title">Overview</h1>
           <div class="admin-top-actions">
-            <button type="button" class="admin-btn" id="admin-refresh">Refresh</button>
+            <button type="button" class="admin-btn" id="admin-refresh">
+              Refresh
+            </button>
           </div>
         </div>
-        <p class="admin-notice" id="admin-notice" role="status" aria-live="polite"></p>
+        <p
+          class="admin-notice"
+          id="admin-notice"
+          role="status"
+          aria-live="polite"
+        ></p>
         <div id="admin-view-content" class="admin-view"></div>
       </main>
     </div>
@@ -3002,8 +3067,7 @@
         detail: { ...product.detail },
       }));
       const API =
-        location.hostname === "localhost" ||
-        location.hostname === "127.0.0.1"
+        location.hostname === "localhost" || location.hostname === "127.0.0.1"
           ? "/api/orders"
           : "https://script.google.com/macros/s/AKfycbwe8tnKp_D7vhEsXzorRFKZ75LEm_LTDK24KEfhvmcZjSStC1QbMr-0yj3EFMg-H8Lb/exec";
       const ADMIN_SESSION_KEY = "10.06club.admin.session";
@@ -3042,7 +3106,8 @@
       async function getOrder(k) {
         if (!API) return O[k] || null;
         const result = await apiGet({ kode: k });
-        if (!result.ok) throw new Error(result.err || "Data tracking gagal dimuat.");
+        if (!result.ok)
+          throw new Error(result.err || "Data tracking gagal dimuat.");
         if (result.o) O[k] = { ...O[k], ...result.o };
         return result.o || null;
       }
@@ -3223,10 +3288,7 @@
             index >= 0
               ? merged[index]
               : DEFAULT_PRODUCTS.find((product) => product.id === raw.id) || {};
-          const product = catalogProduct(
-            raw,
-            base,
-          );
+          const product = catalogProduct(raw, base);
           if (index >= 0) merged[index] = product;
           else merged.push(product);
         });
@@ -3235,12 +3297,11 @@
       }
       function readCatalogCache() {
         try {
-          const cached = JSON.parse(localStorage.getItem("10.06club.catalog") || "null");
-          if (Array.isArray(cached))
-            return { items: cached, managed: false };
-          return cached && Array.isArray(cached.items)
-            ? cached
-            : null;
+          const cached = JSON.parse(
+            localStorage.getItem("10.06club.catalog") || "null",
+          );
+          if (Array.isArray(cached)) return { items: cached, managed: false };
+          return cached && Array.isArray(cached.items) ? cached : null;
         } catch (error) {
           console.warn("Cache katalog lokal tidak dapat dibaca.", error);
           return null;
@@ -3251,9 +3312,7 @@
           localStorage.setItem(
             "10.06club.catalog",
             JSON.stringify(
-              Array.isArray(items)
-                ? { items, managed: catalogManaged }
-                : items,
+              Array.isArray(items) ? { items, managed: catalogManaged } : items,
             ),
           );
         } catch (error) {
@@ -3510,9 +3569,7 @@
       };
       const days = (d) =>
         d && !Number.isNaN(new Date(d).getTime())
-          ? Math.floor(
-              (new Date().setHours(0, 0, 0, 0) - new Date(d)) / 864e5,
-            )
+          ? Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d)) / 864e5)
           : 0;
       let currentTrackingCode = "";
       function qs() {
@@ -3558,7 +3615,9 @@
         });
       };
       async function show(raw) {
-        const k = String(raw || "").trim().toUpperCase();
+        const k = String(raw || "")
+          .trim()
+          .toUpperCase();
         const R = $("#res");
         if (!k) {
           R.innerHTML = `<div class="empty">Masukkan nama, nomor HP/WhatsApp, atau kode order untuk mencari pesanan.</div>`;
@@ -3578,7 +3637,9 @@
         }
         currentTrackingCode = k;
         const E = Math.max(0, Math.min(5, Number(o.E) || 0));
-        const timeline = Array.isArray(o.t) ? o.t : [null, null, null, null, null, null];
+        const timeline = Array.isArray(o.t)
+          ? o.t
+          : [null, null, null, null, null, null];
         const last = timeline.filter(Boolean).sort().at(-1);
         const productInfo =
           P.find((product) => product.n === o.product) ||
@@ -3736,9 +3797,10 @@ ${itemDetails}
           },
           tot = () => {
             const q = P.find((x) => x.id === $("#fp").value);
-            $("#ft").textContent = q.price != null
-              ? rp(q.price * (+$("#fq").value || 1))
-              : "Dikonfirmasi admin (harga menyusul)";
+            $("#ft").textContent =
+              q.price != null
+                ? rp(q.price * (+$("#fq").value || 1))
+                : "Dikonfirmasi admin (harga menyusul)";
           };
         const updateSizeGuide = () => {
           const selected = $("#fs").value;
@@ -3857,7 +3919,8 @@ ${itemDetails}
             paymentMethod = document.querySelector(
               'input[name="payment_method"]:checked',
             ).value,
-            totalAmount = q.price == null ? null : q.price * Number($("#fq").value);
+            totalAmount =
+              q.price == null ? null : q.price * Number($("#fq").value);
           b.disabled = true;
           b.textContent = "Mengirim…";
           let k;
@@ -3939,14 +4002,15 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
       function adminSessionActive() {
         return Boolean(
           adminToken &&
-            storedAdminSession &&
-            storedAdminSession.expiresAt > Date.now(),
+          storedAdminSession &&
+          storedAdminSession.expiresAt > Date.now(),
         );
       }
       function saveAdminSession(token, expiresIn = 6 * 60 * 60 * 1000) {
         storedAdminSession = {
           token,
-          expiresAt: Date.now() + Math.min(Number(expiresIn) || 0, 6 * 60 * 60 * 1000),
+          expiresAt:
+            Date.now() + Math.min(Number(expiresIn) || 0, 6 * 60 * 60 * 1000),
         };
         sessionStorage.setItem(
           ADMIN_SESSION_KEY,
@@ -3996,7 +4060,9 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         const input = $("#admin-password");
         const showPassword = input.type === "password";
         input.type = showPassword ? "text" : "password";
-        $("#admin-password-toggle").textContent = showPassword ? "Sembunyikan" : "Lihat";
+        $("#admin-password-toggle").textContent = showPassword
+          ? "Sembunyikan"
+          : "Lihat";
         $("#admin-password-toggle").setAttribute(
           "aria-label",
           showPassword ? "Sembunyikan password" : "Tampilkan password",
@@ -4046,10 +4112,17 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         const nav = event.target.closest("[data-admin-view]");
         if (nav) setAdminView(nav.dataset.adminView);
         const action = event.target.closest("[data-order-action]");
-        if (action) handleAdminOrderAction(action.dataset.orderAction, action.dataset.code);
+        if (action)
+          handleAdminOrderAction(
+            action.dataset.orderAction,
+            action.dataset.code,
+          );
         const catalogAction = event.target.closest("[data-catalog-action]");
         if (catalogAction)
-          handleCatalogAction(catalogAction.dataset.catalogAction, catalogAction.dataset.id);
+          handleCatalogAction(
+            catalogAction.dataset.catalogAction,
+            catalogAction.dataset.id,
+          );
       };
       $("#admin-refresh").onclick = refreshCurrentAdminView;
       $("#admin-view-content").addEventListener("input", (event) => {
@@ -4089,7 +4162,14 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         else renderAdminSettings();
       }
       function renderStageDonut(counts) {
-        const colors = ["#777780", "#9d8bff", "#6db3ff", "#f0bf68", "#f08c62", "#62c99b"];
+        const colors = [
+          "#777780",
+          "#9d8bff",
+          "#6db3ff",
+          "#f0bf68",
+          "#f08c62",
+          "#62c99b",
+        ];
         const total = counts.reduce((sum, count) => sum + count, 0);
         let angle = 0;
         const stops = counts
@@ -4120,20 +4200,28 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           ].join("-");
           byDate.set(key, (byDate.get(key) || 0) + 1);
         });
-        const entries = [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-7);
+        const entries = [...byDate.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .slice(-7);
         if (!entries.length)
           return `<div class="admin-empty-chart">Belum ada data tanggal order untuk ditampilkan.</div>`;
         const max = Math.max(1, ...entries.map(([, count]) => count));
         const points = entries.map(([date, count], index) => ({
           date,
           count,
-          x: entries.length === 1 ? 320 : 48 + (index * 544) / (entries.length - 1),
+          x:
+            entries.length === 1
+              ? 320
+              : 48 + (index * 544) / (entries.length - 1),
           y: 160 - (count / max) * 120,
         }));
         const coordinates = points.map(({ x, y }) => `${x},${y}`).join(" ");
         const area = `M ${points[0].x} 160 L ${points.map(({ x, y }) => `${x} ${y}`).join(" L ")} L ${points.at(-1).x} 160 Z`;
         const grid = [40, 80, 120, 160]
-          .map((y) => `<line class="gridline" x1="42" y1="${y}" x2="602" y2="${y}"></line>`)
+          .map(
+            (y) =>
+              `<line class="gridline" x1="42" y1="${y}" x2="602" y2="${y}"></line>`,
+          )
           .join("");
         const labels = points
           .map(({ date, count, x, y }) => {
@@ -4150,8 +4238,7 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
       function compactRupiah(value) {
         if (value >= 1000000)
           return `Rp${(value / 1000000).toFixed(1).replace(/\.0$/, "")} jt`;
-        if (value >= 1000)
-          return `Rp${(value / 1000).toFixed(0)} rb`;
+        if (value >= 1000) return `Rp${(value / 1000).toFixed(0)} rb`;
         return `Rp${Math.round(value)}`;
       }
       function renderRevenueByStage(orders) {
@@ -4178,7 +4265,9 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         return `<svg class="admin-svg-chart" viewBox="0 0 640 210" role="img" aria-label="Grafik estimasi omzet per tahap pesanan"><line class="gridline" x1="36" y1="164" x2="614" y2="164"></line>${bars}</svg>`;
       }
       function renderAdminOverview() {
-        const active = adminOrders.filter((order) => order.E > 0 && order.E < 5);
+        const active = adminOrders.filter(
+          (order) => order.E > 0 && order.E < 5,
+        );
         const late = adminOrders.filter(
           (order) =>
             (order.E < 4 && days(order.est) > 0) ||
@@ -4189,7 +4278,8 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           0,
         );
         const counts = ST.map(
-          (_, stage) => adminOrders.filter((order) => Number(order.E) === stage).length,
+          (_, stage) =>
+            adminOrders.filter((order) => Number(order.E) === stage).length,
         );
         const maxCount = Math.max(1, ...counts);
         const recent = [...adminOrders]
@@ -4234,19 +4324,24 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
       function renderOrderList() {
         const list = $("#admin-order-list");
         if (!list) return;
-        const query = ($("#admin-order-search")?.value || "").trim().toLowerCase();
+        const query = ($("#admin-order-search")?.value || "")
+          .trim()
+          .toLowerCase();
         const stage = $("#admin-order-stage-filter")?.value || "";
         const lateFilter = $("#admin-order-late-filter")?.value || "";
         const filtered = adminOrders.filter((order) => {
           const isLate =
             (order.E < 4 && days(order.est) > 0) ||
             (order.E === 4 && days(order.arr) > 0);
-          const text = `${order.code} ${order.name} ${order.whatsapp} ${order.product} ${order.E} ${ST[order.E] || ""}`.toLowerCase();
+          const text =
+            `${order.code} ${order.name} ${order.whatsapp} ${order.product} ${order.E} ${ST[order.E] || ""}`.toLowerCase();
           const phoneQuery =
             /^[\d+\s().-]+$/.test(query) && normalizePhone(query).length > 0;
           const phoneMatches =
             phoneQuery &&
-            normalizePhone(order.whatsapp || "").includes(normalizePhone(query));
+            normalizePhone(order.whatsapp || "").includes(
+              normalizePhone(query),
+            );
           return (
             (!query || text.includes(query) || phoneMatches) &&
             (stage === "" || Number(order.E) === Number(stage)) &&
@@ -4272,8 +4367,11 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
               .join("")
           : `<p class="admin-empty">Tidak ada pesanan yang cocok. Tekan Refresh untuk menarik data terbaru dari Google Sheets.</p>`;
         if (adminSelectedCode) {
-          const selected = adminOrders.find((order) => order.code === adminSelectedCode);
-          if (selected) list.insertAdjacentHTML("beforeend", renderOrderEditor(selected));
+          const selected = adminOrders.find(
+            (order) => order.code === adminSelectedCode,
+          );
+          if (selected)
+            list.insertAdjacentHTML("beforeend", renderOrderEditor(selected));
         }
       }
       function renderOrderEditor(order) {
@@ -4340,7 +4438,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           const message = `Halo ${order.name}, update pesanan ${order.code}: ${stageLabel}.${shipment}${estimate} Terima kasih, 10.06 CLUB.`;
           try {
             await navigator.clipboard.writeText(message);
-            setAdminNotice(`Pesan WhatsApp untuk ${code} berhasil disalin.`, "success");
+            setAdminNotice(
+              `Pesan WhatsApp untuk ${code} berhasil disalin.`,
+              "success",
+            );
           } catch (error) {
             setAdminNotice(`Tidak dapat menyalin pesan: ${error.message}`, "");
           }
@@ -4404,7 +4505,14 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
             O[code] = {
               ...localOrder,
               E: stage,
-              t: localOrder.t || [new Date().toISOString(), null, null, null, null, null],
+              t: localOrder.t || [
+                new Date().toISOString(),
+                null,
+                null,
+                null,
+                null,
+                null,
+              ],
               p: payload.p,
               est: payload.est,
               arr: payload.arr,
@@ -4417,7 +4525,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           const trackingOrder = O[code] || {};
           O[code] = {
             ...trackingOrder,
-            nm: mask(updated.name || orderNameFromMask(trackingOrder.nm), updated.city || ""),
+            nm: mask(
+              updated.name || orderNameFromMask(trackingOrder.nm),
+              updated.city || "",
+            ),
             customerName: updated.name || "",
             whatsapp: updated.whatsapp || "",
             item: updated.item,
@@ -4434,7 +4545,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           };
           adminSelectedCode = "";
           renderOrderList();
-          setAdminNotice(`Pesanan ${code} tersimpan. Tracking diperbarui.`, "success");
+          setAdminNotice(
+            `Pesanan ${code} tersimpan. Tracking diperbarui.`,
+            "success",
+          );
           if (currentTrackingCode === code) await show(code);
         } catch (error) {
           setAdminNotice(
@@ -4500,7 +4614,8 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         }
         if (currentAdminView === "overview") renderAdminOverview();
         else if (currentAdminView === "orders") renderOrderList();
-        if (!quiet) setAdminNotice("Data pesanan berhasil disinkronkan.", "success");
+        if (!quiet)
+          setAdminNotice("Data pesanan berhasil disinkronkan.", "success");
       }
       function renderAdminCatalog() {
         $("#admin-view-content").innerHTML = `
@@ -4600,7 +4715,9 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           applyCatalog(result.catalog);
           writeCatalogCache(result.catalog);
         } else {
-          const next = P.filter((item) => item.id !== product.id).concat(product);
+          const next = P.filter((item) => item.id !== product.id).concat(
+            product,
+          );
           catalogManaged = true;
           applyCatalog(next);
           writeCatalogCache(next);
@@ -4623,9 +4740,13 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
             setAdminNotice(`Harga ${id} berhasil diperbarui.`, "success");
           } else if (action === "po") {
             await saveCatalogProduct({ ...product, po: product.po ? 0 : 1 });
-            setAdminNotice(`Status Pre-Order ${id} berhasil diperbarui.`, "success");
+            setAdminNotice(
+              `Status Pre-Order ${id} berhasil diperbarui.`,
+              "success",
+            );
           } else if (action === "delete") {
-            if (!window.confirm(`Hapus produk ${product.n} dari katalog?`)) return;
+            if (!window.confirm(`Hapus produk ${product.n} dari katalog?`))
+              return;
             if (API) {
               const result = await apiPost({
                 action: "deleteCatalog",
@@ -4648,7 +4769,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
               writeCatalogCache(next);
             }
             renderCatalogList();
-            setAdminNotice(`Produk ${id} telah dihapus dari katalog.`, "success");
+            setAdminNotice(
+              `Produk ${id} telah dihapus dari katalog.`,
+              "success",
+            );
           }
         } catch (error) {
           setAdminNotice(
@@ -4682,7 +4806,8 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
           const result = await apiGet({ action: "catalog" });
           if (!result.ok || !Array.isArray(result.catalog))
             throw new Error(
-              result.err || "Format katalog tidak cocok; backend mungkin belum diperbarui.",
+              result.err ||
+                "Format katalog tidak cocok; backend mungkin belum diperbarui.",
             );
           resultNode.textContent = `Terhubung. ${result.catalog.length} produk terbaca dari sheet Catalog.`;
           resultNode.style.color = "#78d6a5";
