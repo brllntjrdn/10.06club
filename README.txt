@@ -16,16 +16,16 @@ PERSIAPAN
 3. Dari Spreadsheet, buka Extensions > Apps Script.
 4. Ganti isi Code.gs dengan kode dari file Code.gs pada folder ini.
 5. Save, pilih fungsi setupSheets, lalu klik Run. Berikan izin akses.
-   Fungsi ini membuat tab Orders dan menyimpan ID spreadsheet secara otomatis.
-   Jika tab Orders sudah berisi pesanan lama, jalankan fungsi migrateHeaders()
-   satu kali untuk menambahkan kolom catatan_seller dan maps_url. Aman dijalankan
-   berulang kali dan tidak menghapus data.
+   Fungsi ini membuat tab Orders, Catalog, Dashboard dan menyimpan ID spreadsheet.
+   Jika Orders sudah berisi pesanan lama, jalankan migrateHeaders() untuk
+   menambahkan kolom tambahan yang diperlukan. Aman dijalankan berulang kali.
 6. Di Apps Script klik Deploy > New deployment > Web app.
    - Execute as: Me
    - Who has access: Anyone (dibutuhkan agar server localhost dapat mengirim pesanan).
    Jika akun/organisasi tidak mengizinkan akses Anyone, gunakan kebijakan akses organisasi yang sesuai.
 7. Klik Deploy, salin URL Web app yang berakhiran /exec.
-8. Buka server.js, ganti nilai GAS_URL dengan URL tersebut.
+8. URL Apps Script di index.html dan server.js harus mengarah ke deployment /exec
+   yang sama. Nilai server.js digunakan sebagai proxy saat situs dibuka di localhost.
    Jika Code.gs sudah pernah di-deploy, buka Deploy > Manage deployments,
    edit deployment, pilih New version, lalu klik Deploy agar perubahan aktif.
 9. Simpan seluruh file dan gambar dalam satu folder.
@@ -61,11 +61,20 @@ header baru yang diperlukan, membuat atau memperbarui tampilan Dashboard, dan
 tidak menghapus data di Orders.
 Jalankan kembali fungsi yang sama jika ingin membangun ulang tab Dashboard;
 isi dan grafik yang dibuat manual pada tab Dashboard akan diganti.
-Untuk menyimpan pilihan metode pembayaran dari website, setelah menyimpan
-Code.gs buka Deploy > Manage deployments, edit deployment, pilih New version,
-lalu Deploy. Pembaruan tampilan saja tidak memerlukan deploy ulang. Batasi
+Tab Catalog menjadi sumber produk/harga untuk order baru; perubahan harga
+tidak mengubah harga pesanan yang telah dibuat. Untuk mengaktifkan admin,
+update order dan katalog dari web, deploy Code.gs sebagai New version. Batasi
 akses spreadsheet hanya untuk admin karena tab Orders memuat nomor WhatsApp,
 alamat, catatan seller, dan link Maps.
+
+Di website, klik ADMIN lalu masuk dengan username 10.06club dan password
+12345678. Dashboard memuat ringkasan, filter dan update order, bukti foto,
+status pembayaran, catatan admin, resi, estimasi, pesan WhatsApp, serta tautan
+langsung ke Tracking. Status order disinkronkan ke sheet Orders; backend
+memvalidasi sesi admin bertanda tangan yang berlaku maksimal 6 jam.
+Kredensial contoh tersebut terlihat di kode browser sesuai kebutuhan awal,
+sehingga bukan autentikasi rahasia yang kuat. Aksi tulis dan daftar order tetap
+divalidasi Apps Script, tetapi jangan mengandalkan login ini untuk data sensitif.
 
 PEMBAYARAN
 Form order menyediakan Transfer Bank BCA (rekening 6395493195, a.n.
@@ -99,9 +108,9 @@ foto_sablon_url, atau foto_qc_url. Versi HTML saat ini menampilkan indikator
 ketersediaan foto, belum menampilkan file foto secara langsung.
 
 CATATAN PENTING
-- Harga server diset sesuai data produk di HTML: Vol II Rp110.000,
-  Ladsclub Rp125.000, X.06CLUB harga 0 (dikonfirmasi admin).
-  Jika harga berubah, sesuaikan juga daftar prices di Code.gs.
+- Harga katalog menjadi sumber harga untuk order baru setelah produk dikelola
+  melalui Dashboard. Harga lama untuk pesanan yang telah dibuat tetap disimpan
+  pada baris Orders.
 - Website hanya berjalan di laptop melalui localhost. Google Apps Script
   tetap merupakan endpoint internet yang menerima data dari website.
   Spreadsheet sebaiknya hanya dibagikan kepada admin yang berwenang.

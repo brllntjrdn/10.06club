@@ -37,8 +37,12 @@ async function proxy(req, res, url) {
   try {
     let target = GAS_URL;
     if (req.method === "GET") {
-      const kode = url.searchParams.get("kode") || "";
-      target += "?kode=" + encodeURIComponent(kode);
+      const params = new URLSearchParams();
+      ["kode", "action", "token"].forEach((key) => {
+        const value = url.searchParams.get(key);
+        if (value) params.set(key, value);
+      });
+      if (params.size) target += "?" + params.toString();
     }
     const options = { method: req.method, redirect: "follow" };
     if (req.method === "POST") {

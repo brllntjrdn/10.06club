@@ -1631,6 +1631,606 @@
       .dg h2 {
         font-size: 30px;
       }
+      .admin-login-dialog {
+        width: min(440px, calc(100% - 28px));
+        max-height: calc(100dvh - 28px);
+        border: 1px solid #2a2a2d;
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse at 18% 0, #252529 0, transparent 48%),
+          #111113;
+        color: #f5f5f5;
+        box-shadow: 0 24px 90px #000b;
+      }
+      .admin-login-dialog::backdrop {
+        background:
+          radial-gradient(ellipse at 50% 30%, #28282d 0, transparent 60%),
+          #080809ed;
+      }
+      .admin-login {
+        display: grid;
+        gap: 16px;
+        padding: 38px;
+      }
+      .admin-login h2 {
+        margin: 0;
+        color: #fff;
+        font: 500 26px/1.1 "IBM Plex Sans", sans-serif;
+        letter-spacing: 0.14em;
+        text-align: center;
+      }
+      .admin-login .admin-subtitle {
+        margin: -10px 0 8px;
+        color: #99999f;
+        font-size: 12px;
+        text-align: center;
+      }
+      .admin-login label,
+      .admin-label {
+        display: grid;
+        gap: 7px;
+        color: #c9c9ce;
+        font-size: 12px;
+      }
+      .admin-login input,
+      .admin-app input,
+      .admin-app select,
+      .admin-app textarea {
+        width: 100%;
+        border: 1px solid #303035;
+        border-radius: 8px;
+        background: #19191c;
+        color: #f5f5f5;
+      }
+      .admin-password {
+        display: flex;
+        gap: 6px;
+      }
+      .admin-password button {
+        flex: 0 0 auto;
+        border: 1px solid #303035;
+        border-radius: 8px;
+        background: #202024;
+        color: #d7d7dc;
+        padding: 0 12px;
+        cursor: pointer;
+      }
+      .admin-login .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        background: #f4f4f4;
+        color: #111;
+        padding: 12px;
+        font-weight: 600;
+      }
+      .admin-security-note {
+        margin: 0;
+        color: #88888f;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .admin-error,
+      .admin-notice {
+        min-height: 20px;
+        margin: 0;
+        color: #ff9a9a;
+        font-size: 12px;
+      }
+      .admin-app {
+        --admin-bg: #111113;
+        --admin-panel: #18181b;
+        --admin-line: #2a2a2e;
+        --admin-text: #f3f3f4;
+        --admin-muted: #a0a0a7;
+        position: fixed;
+        z-index: 80;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr);
+        overflow: auto;
+        background: var(--admin-bg);
+        color: var(--admin-text);
+        font: 400 14px/1.5 "IBM Plex Sans", sans-serif;
+      }
+      .admin-app[hidden] {
+        display: none;
+      }
+      .admin-sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100dvh;
+        flex-direction: column;
+        gap: 22px;
+        border-right: 1px solid var(--admin-line);
+        background: #0c0c0e;
+        padding: 22px 16px;
+      }
+      .admin-brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 8px;
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+      }
+      .admin-brand button,
+      .admin-nav button,
+      .admin-sidebar .admin-logout {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      .admin-nav {
+        display: grid;
+        gap: 5px;
+      }
+      .admin-nav button {
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #aaaab0;
+        text-align: left;
+      }
+      .admin-nav button:hover,
+      .admin-nav button[aria-current="page"] {
+        background: #222226;
+        color: #fff;
+      }
+      .admin-sidebar-note {
+        margin-top: auto;
+        color: #77777e;
+        font-size: 11px;
+      }
+      .admin-sidebar .admin-logout {
+        border: 1px solid var(--admin-line);
+        border-radius: 8px;
+        padding: 9px;
+        color: #ddd;
+      }
+      .admin-content {
+        max-width: none;
+        margin: 0;
+        min-width: 0;
+        padding: 28px clamp(18px, 4vw, 48px) 48px;
+      }
+      .admin-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+      .admin-topbar h1 {
+        margin: 0;
+        color: #fff;
+        font: 500 clamp(25px, 4vw, 34px)/1.1 "IBM Plex Sans", sans-serif;
+      }
+      .admin-top-actions,
+      .admin-actions,
+      .admin-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .admin-app .admin-btn {
+        width: auto;
+        min-height: 38px;
+        border: 1px solid #39393e;
+        border-radius: 8px;
+        background: #202024;
+        color: #f1f1f2;
+        padding: 8px 12px;
+        font: 500 13px "IBM Plex Sans", sans-serif;
+        cursor: pointer;
+      }
+      .admin-app .admin-btn.primary {
+        border-color: #f0f0f1;
+        background: #f0f0f1;
+        color: #141416;
+      }
+      .admin-app .admin-btn.danger {
+        color: #ff9a9a;
+      }
+      .admin-app .admin-btn:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+      .admin-app .admin-notice {
+        margin: 0 0 16px;
+        padding: 0;
+      }
+      .admin-app .admin-notice.success {
+        color: #78d6a5;
+      }
+      .admin-app .admin-notice.info {
+        color: #b7c9ff;
+      }
+      .admin-view h2 {
+        margin: 0 0 8px;
+        color: #fff;
+        font: 500 22px/1.2 "IBM Plex Sans", sans-serif;
+      }
+      .admin-muted {
+        color: var(--admin-muted);
+      }
+      .admin-kpis {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .admin-card,
+      .admin-kpi,
+      .admin-order,
+      .admin-form-card {
+        min-width: 0;
+        border: 1px solid var(--admin-line);
+        border-radius: 12px;
+        background: var(--admin-panel);
+      }
+      .admin-kpi {
+        padding: 16px;
+      }
+      .admin-kpi span {
+        display: block;
+        color: var(--admin-muted);
+        font-size: 12px;
+      }
+      .admin-kpi strong {
+        display: block;
+        margin-top: 8px;
+        color: #fff;
+        font-size: clamp(18px, 2.4vw, 25px);
+        overflow-wrap: anywhere;
+      }
+      .admin-panels {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .admin-card {
+        padding: 18px;
+      }
+      .admin-card h3,
+      .admin-order h3,
+      .admin-form-card h3 {
+        margin: 0 0 14px;
+        color: #f4f4f5;
+        font-size: 15px;
+      }
+      .admin-stage-bars {
+        display: grid;
+        gap: 10px;
+      }
+      .admin-stage-row {
+        display: grid;
+        grid-template-columns: minmax(105px, 1fr) 3fr 28px;
+        align-items: center;
+        gap: 10px;
+        color: #c7c7cc;
+        font-size: 12px;
+      }
+      .admin-stage-track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #29292e;
+      }
+      .admin-stage-track i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #e7e7e9;
+      }
+      .admin-chart-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .admin-donut-layout {
+        display: grid;
+        grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 18px;
+      }
+      .admin-donut {
+        display: grid;
+        width: min(100%, 190px);
+        aspect-ratio: 1;
+        place-items: center;
+        justify-self: center;
+        border-radius: 50%;
+      }
+      .admin-donut-hole {
+        display: grid;
+        width: 62%;
+        aspect-ratio: 1;
+        align-content: center;
+        justify-items: center;
+        border-radius: 50%;
+        background: var(--admin-panel);
+      }
+      .admin-donut-hole strong {
+        color: #fff;
+        font-size: 24px;
+      }
+      .admin-donut-hole span {
+        color: var(--admin-muted);
+        font-size: 11px;
+      }
+      .admin-chart-legend {
+        display: grid;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: #c7c7cc;
+        font-size: 11px;
+      }
+      .admin-chart-legend li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .admin-chart-legend i {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 8px;
+        border-radius: 2px;
+      }
+      .admin-svg-chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .admin-svg-chart .gridline {
+        stroke: #303035;
+        stroke-width: 1;
+      }
+      .admin-svg-chart .axis-label,
+      .admin-svg-chart .value-label {
+        fill: #a0a0a7;
+        font: 11px "IBM Plex Sans", sans-serif;
+      }
+      .admin-svg-chart .trend-area {
+        fill: #d7d7e0;
+        fill-opacity: 0.1;
+      }
+      .admin-svg-chart .trend-line {
+        fill: none;
+        stroke: #e5e5ea;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3;
+      }
+      .admin-svg-chart .trend-point {
+        fill: #f3f3f4;
+        stroke: #18181b;
+        stroke-width: 2;
+      }
+      .admin-empty-chart {
+        display: grid;
+        min-height: 190px;
+        place-items: center;
+        color: var(--admin-muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .admin-log {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: #c4c4ca;
+        font-size: 12px;
+      }
+      .admin-toolbar {
+        margin: 16px 0;
+      }
+      .admin-toolbar input,
+      .admin-toolbar select {
+        width: auto;
+        min-width: 150px;
+        flex: 1 1 180px;
+      }
+      .admin-order-list {
+        display: grid;
+        gap: 10px;
+      }
+      .admin-order {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 14px;
+        padding: 15px;
+      }
+      .admin-order h3 {
+        margin-bottom: 4px;
+      }
+      .admin-order p {
+        margin: 3px 0;
+        color: var(--admin-muted);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .admin-order .admin-actions {
+        justify-content: flex-end;
+      }
+      .admin-form-card {
+        margin-top: 14px;
+        padding: 18px;
+      }
+      .admin-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .admin-form-grid .wide {
+        grid-column: 1/-1;
+      }
+      .admin-checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 10px 0;
+      }
+      .admin-app fieldset.admin-label {
+        min-width: 0;
+        margin: 0;
+        border: 1px solid var(--admin-line);
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      .admin-app fieldset.admin-label legend {
+        padding: 0 5px;
+      }
+      .admin-checks label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #ddd;
+      }
+      .admin-checks input {
+        width: auto;
+        accent-color: #eee;
+      }
+      .admin-required {
+        color: #ff9a9a;
+      }
+      .admin-catalog-form {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .admin-catalog-form .wide {
+        grid-column: 1/-1;
+      }
+      .admin-catalog-list {
+        display: grid;
+        gap: 8px;
+      }
+      .admin-catalog-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 130px auto auto;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--admin-line);
+        border-radius: 10px;
+        background: var(--admin-panel);
+        padding: 12px;
+      }
+      .admin-catalog-row strong,
+      .admin-catalog-row small {
+        display: block;
+      }
+      .admin-catalog-row small {
+        color: var(--admin-muted);
+      }
+      .admin-empty {
+        border: 1px dashed #3a3a40;
+        border-radius: 10px;
+        padding: 18px;
+        color: var(--admin-muted);
+      }
+      @media (max-width: 980px) {
+        .admin-app {
+          grid-template-columns: 205px minmax(0, 1fr);
+        }
+        .admin-kpis {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 680px) {
+        .admin-app {
+          grid-template-columns: 1fr;
+          align-content: start;
+        }
+        .admin-sidebar {
+          position: sticky;
+          z-index: 2;
+          top: 0;
+          height: auto;
+          gap: 10px;
+          border-right: 0;
+          border-bottom: 1px solid var(--admin-line);
+          padding: 12px;
+        }
+        .admin-nav {
+          display: flex;
+          overflow-x: auto;
+        }
+        .admin-nav button {
+          flex: 0 0 auto;
+          font-size: 12px;
+        }
+        .admin-sidebar-note {
+          display: none;
+        }
+        .admin-sidebar .admin-logout {
+          position: absolute;
+          top: 8px;
+          right: 12px;
+          padding: 6px 9px;
+          font-size: 11px;
+        }
+        .admin-brand {
+          padding: 0 2px;
+          font-size: 12px;
+        }
+        .admin-brand button {
+          display: none;
+        }
+        .admin-content {
+          padding: 18px 14px 34px;
+        }
+        .admin-topbar {
+          align-items: flex-start;
+        }
+        .admin-kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .admin-panels {
+          grid-template-columns: 1fr;
+        }
+        .admin-chart-grid {
+          grid-template-columns: 1fr;
+        }
+        .admin-donut-layout {
+          grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1fr);
+        }
+        .admin-order {
+          grid-template-columns: 1fr;
+        }
+        .admin-order .admin-actions {
+          justify-content: flex-start;
+        }
+        .admin-form-grid,
+        .admin-catalog-form {
+          grid-template-columns: 1fr;
+        }
+        .admin-form-grid .wide,
+        .admin-catalog-form .wide {
+          grid-column: auto;
+        }
+        .admin-catalog-row {
+          grid-template-columns: minmax(0, 1fr) 110px;
+        }
+        .admin-catalog-row .admin-btn {
+          width: 100%;
+        }
+        .admin-login {
+          padding: 30px 24px;
+        }
+      }
       @media (max-width: 900px) {
         .bar {
           gap: 20px;
@@ -1894,6 +2494,7 @@
           <a href="#kategori">KOLEKSI</a>
           <a href="#alur">CARA ORDER</a>
           <a href="#tracking">LACAK PESANAN</a>
+          <a class="admin-entry" id="admin-entry" href="#admin">LOGIN</a>
         </nav>
         <div class="acts">
           <button
@@ -2206,6 +2807,7 @@
           <a href="#tracking">Lacak pesanan</a>
           <a href="#alur">Alur pemesanan</a>
           <a href="https://wa.me/6285930131553">Hubungi admin</a>
+          <a href="#admin" id="admin-footer-entry">LOGIN</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -2215,6 +2817,47 @@
     </footer>
 
     <dialog id="dlg"><div class="dg" id="dgc"></div></dialog>
+    <dialog id="admin-login-dialog" class="admin-login-dialog">
+      <form class="admin-login" id="admin-login-form">
+        <h2>10.06 CLUB</h2>
+        <p class="admin-subtitle">LOGIN</p>
+        <label for="admin-username">Username
+          <input id="admin-username" name="username" autocomplete="username" required>
+        </label>
+        <label for="admin-password">Password
+          <span class="admin-password">
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" id="admin-password-toggle" aria-label="Tampilkan password">Lihat</button>
+          </span>
+        </label>
+        <p class="admin-error" id="admin-login-error" role="alert"></p>
+        <button class="btn pri" type="submit">Masuk ke Dashboard</button>
+        <p class="admin-security-note">Login sisi klien bersifat dasar dan tidak melindungi rahasia. Aksi admin juga divalidasi di Apps Script; batasi akses spreadsheet dan jangan mengandalkan kredensial ini untuk data sensitif.</p>
+      </form>
+    </dialog>
+    <div class="admin-app" id="admin-app" hidden>
+      <aside class="admin-sidebar">
+        <div class="admin-brand"><span>10.06 CLUB <small>LOGIN</small></span><button type="button" data-admin-close aria-label="Tutup dashboard">×</button></div>
+        <nav class="admin-nav" aria-label="Navigasi dashboard">
+          <button type="button" data-admin-view="overview" aria-current="page">Overview</button>
+          <button type="button" data-admin-view="orders">Update Pemesanan & Tracking</button>
+          <button type="button" data-admin-view="catalog">Katalog & Harga</button>
+          <button type="button" data-admin-view="settings">Pengaturan & API</button>
+        </nav>
+        <p class="admin-sidebar-note">Autentikasi klien bersifat dasar. Backend Apps Script tetap wajib diperbarui dan divalidasi.</p>
+        <button type="button" class="admin-logout" id="admin-logout">Logout</button>
+      </aside>
+      <main class="admin-content">
+        <div class="admin-topbar">
+          <h1 id="admin-page-title">Overview</h1>
+          <div class="admin-top-actions">
+            <button type="button" class="admin-btn" id="admin-refresh">Refresh</button>
+          </div>
+        </div>
+        <p class="admin-notice" id="admin-notice" role="status" aria-live="polite"></p>
+        <div id="admin-view-content" class="admin-view"></div>
+      </main>
+    </div>
 
     <script>
       const $ = (s) => document.querySelector(s),
@@ -2245,7 +2888,7 @@
       syncThemeToggle();
       const SZ = ["S", "M", "L", "XL", "XXL"],
         SZ4 = ["S", "M", "L", "XL", "XXL", "3XL", "4XL"];
-      const P = [
+      let P = [
         {
           id: "VOL-II",
           img: "batch1.jpeg",
@@ -2353,8 +2996,35 @@
       };
       /* ===== INTEGRASI EXCEL (Google Sheets via Apps Script) =====
    Isi API dengan URL Web App Apps Script (.../exec). Kosongkan untuk mode demo. */
+      const DEFAULT_PRODUCTS = P.map((product) => ({
+        ...product,
+        sz: [...product.sz],
+        detail: { ...product.detail },
+      }));
       const API =
-        "https://script.google.com/macros/s/AKfycbwe8tnKp_D7vhEsXzorRFKZ75LEm_LTDK24KEfhvmcZjSStC1QbMr-0yj3EFMg-H8Lb/exec";
+        location.hostname === "localhost" ||
+        location.hostname === "127.0.0.1"
+          ? "/api/orders"
+          : "https://script.google.com/macros/s/AKfycbwe8tnKp_D7vhEsXzorRFKZ75LEm_LTDK24KEfhvmcZjSStC1QbMr-0yj3EFMg-H8Lb/exec";
+      const ADMIN_SESSION_KEY = "10.06club.admin.session";
+      let storedAdminSession = null;
+      try {
+        storedAdminSession = JSON.parse(
+          sessionStorage.getItem(ADMIN_SESSION_KEY) || "null",
+        );
+      } catch (error) {
+        console.warn("Sesi admin lokal tidak dapat dibaca.", error);
+      }
+      let adminToken =
+        storedAdminSession && storedAdminSession.expiresAt > Date.now()
+          ? storedAdminSession.token
+          : "";
+      let adminLoggedIn = Boolean(adminToken);
+      let adminOrders = [];
+      let catalogManaged = false;
+      let adminSelectedCode = "";
+      let currentAdminView = "overview";
+      let adminSyncTimer = null;
       const BANK_TRANSFER = {
         bank: "BCA",
         account: "6395493195",
@@ -2371,10 +3041,10 @@
       };
       async function getOrder(k) {
         if (!API) return O[k] || null;
-        const r = await fetch(API + "?kode=" + encodeURIComponent(k));
-        if (!r.ok) throw new Error("Server tidak merespons.");
-        const j = await r.json();
-        return j.ok ? j.o : null;
+        const result = await apiGet({ kode: k });
+        if (!result.ok) throw new Error(result.err || "Data tracking gagal dimuat.");
+        if (result.o) O[k] = { ...O[k], ...result.o };
+        return result.o || null;
       }
       async function findOrders(query) {
         const search = query.trim();
@@ -2399,13 +3069,7 @@
                 normalizePhone(O[k].whatsapp || "") === searchPhone),
           );
         }
-        const r = await fetch(API, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "lookup", query: search }),
-        });
-        if (!r.ok) throw new Error("Server tidak merespons.");
-        const j = await r.json();
+        const j = await apiPost({ action: "lookup", query: search });
         if (!j.ok) {
           const message = String(j.err || "Pencarian pesanan gagal.");
           if (message.startsWith("Data wajib belum lengkap:")) {
@@ -2439,13 +3103,7 @@
           };
           return k;
         }
-        const r = await fetch(API, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify(d),
-        });
-        if (!r.ok) throw new Error("Server tidak merespons.");
-        const j = await r.json();
+        const j = await apiPost(d);
         if (!j.ok) throw new Error(j.err || "Data ditolak server.");
         return j.kode;
       }
@@ -2462,6 +3120,181 @@
               "'": "&#39;",
             })[char],
         );
+      async function apiGet(params) {
+        if (!API) throw new Error("URL API Apps Script belum dikonfigurasi.");
+        let response;
+        try {
+          response = await fetch(`${API}?${new URLSearchParams(params)}`, {
+            cache: "no-store",
+          });
+        } catch (error) {
+          throw new Error(
+            `Koneksi ke Apps Script gagal (jaringan/CORS). ${error.message || "Periksa koneksi dan URL Web App."}`,
+          );
+        }
+        if (!response.ok)
+          throw new Error(`Apps Script merespons HTTP ${response.status}.`);
+        try {
+          return await response.json();
+        } catch {
+          throw new Error(
+            "Respons Apps Script bukan JSON. Periksa deployment Web App.",
+          );
+        }
+      }
+      async function apiPost(payload) {
+        if (!API) throw new Error("URL API Apps Script belum dikonfigurasi.");
+        let response;
+        try {
+          response = await fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+        } catch (error) {
+          throw new Error(
+            `Koneksi ke Apps Script gagal (jaringan/CORS). ${error.message || "Periksa koneksi dan URL Web App."}`,
+          );
+        }
+        if (!response.ok)
+          throw new Error(`Apps Script merespons HTTP ${response.status}.`);
+        try {
+          return await response.json();
+        } catch {
+          throw new Error(
+            "Respons Apps Script bukan JSON. Periksa deployment Web App.",
+          );
+        }
+      }
+      function catalogProduct(raw, existing = {}) {
+        const priceValue = Object.prototype.hasOwnProperty.call(raw, "price")
+          ? raw.price
+          : existing.price;
+        const price =
+          priceValue === "" || priceValue == null ? null : Number(priceValue);
+        if (price != null && (!Number.isFinite(price) || price < 0))
+          throw new Error(`Harga katalog ${raw.id || ""} tidak valid.`);
+        const sizes = Array.isArray(raw.sz)
+          ? raw.sz
+          : String(raw.sz || "")
+              .split(/[|,]/)
+              .map((size) => size.trim())
+              .filter(Boolean);
+        let detail = raw.detail;
+        if (typeof detail === "string") {
+          try {
+            detail = JSON.parse(detail);
+          } catch {
+            detail = {};
+          }
+        }
+        return {
+          ...existing,
+          ...raw,
+          id: String(raw.id || existing.id || ""),
+          design: String(raw.design ?? existing.design ?? ""),
+          n: String(raw.n ?? existing.n ?? ""),
+          c: String(raw.c ?? existing.c ?? ""),
+          price,
+          tag: String(raw.tag ?? existing.tag ?? ""),
+          po: Number(raw.po ?? existing.po ?? 0) ? 1 : 0,
+          sz: sizes.length ? sizes : existing.sz || [...SZ],
+          img: String(raw.img ?? existing.img ?? ""),
+          spec: String(raw.spec ?? existing.spec ?? ""),
+          ex: String(raw.ex ?? existing.ex ?? ""),
+          bk: String(raw.bk ?? existing.bk ?? ""),
+          detail:
+            detail && typeof detail === "object"
+              ? detail
+              : existing.detail || {},
+          f: String(raw.f ?? existing.f ?? "#222"),
+          ink: String(raw.ink ?? existing.ink ?? "#eee"),
+          fr: String(raw.fr ?? existing.fr ?? "10.06"),
+          bt: String(raw.bt ?? existing.bt ?? "10.06|CLUB"),
+        };
+      }
+      function applyCatalog(items) {
+        const merged = catalogManaged
+          ? []
+          : DEFAULT_PRODUCTS.map((product) => ({ ...product }));
+        (Array.isArray(items) ? items : []).forEach((raw) => {
+          const index = merged.findIndex((product) => product.id === raw.id);
+          const base =
+            index >= 0
+              ? merged[index]
+              : DEFAULT_PRODUCTS.find((product) => product.id === raw.id) || {};
+          const product = catalogProduct(
+            raw,
+            base,
+          );
+          if (index >= 0) merged[index] = product;
+          else merged.push(product);
+        });
+        P = merged;
+        cards();
+      }
+      function readCatalogCache() {
+        try {
+          const cached = JSON.parse(localStorage.getItem("10.06club.catalog") || "null");
+          if (Array.isArray(cached))
+            return { items: cached, managed: false };
+          return cached && Array.isArray(cached.items)
+            ? cached
+            : null;
+        } catch (error) {
+          console.warn("Cache katalog lokal tidak dapat dibaca.", error);
+          return null;
+        }
+      }
+      function writeCatalogCache(items) {
+        try {
+          localStorage.setItem(
+            "10.06club.catalog",
+            JSON.stringify(
+              Array.isArray(items)
+                ? { items, managed: catalogManaged }
+                : items,
+            ),
+          );
+        } catch (error) {
+          console.warn("Cache katalog lokal tidak dapat disimpan.", error);
+        }
+      }
+      async function loadCatalog({ quiet = false } = {}) {
+        if (!API) {
+          const cached = readCatalogCache();
+          if (cached) {
+            catalogManaged = cached.managed;
+            applyCatalog(cached.items);
+          }
+          return true;
+        }
+        try {
+          const result = await apiGet({ action: "catalog" });
+          if (!result.ok || !Array.isArray(result.catalog))
+            throw new Error(
+              result.err ||
+                "Apps Script versi lama belum mendukung action catalog.",
+            );
+          catalogManaged = Boolean(result.managed);
+          applyCatalog(result.catalog);
+          writeCatalogCache(result.catalog);
+          return true;
+        } catch (error) {
+          const cached = readCatalogCache();
+          if (cached) {
+            catalogManaged = cached.managed;
+            applyCatalog(cached.items);
+          }
+          console.warn("Katalog Google Sheets belum dapat dimuat.", error);
+          if (adminLoggedIn)
+            setAdminNotice(
+              `Katalog memakai data lokal sementara. ${error.message}`,
+              "info",
+            );
+          return false;
+        }
+      }
       function paymentDetailsMarkup(method, amount) {
         const isBankSelected = method === "Transfer Bank BCA";
         const amountText =
@@ -2507,10 +3340,10 @@
           ["Perawatan", "perawatan"],
         ];
         $("#dgc").innerHTML = `<div class="detail-content">
-          <div class="detail-heading"><div><h2>${escapeHTML(p.n)}</h2><span class="tag">${escapeHTML(p.tag)}</span><span class="code">${escapeHTML(p.id)} · ${escapeHTML(p.c)}</span><span class="detail-price">${p.price ? rp(p.price) : "Harga menyusul"}</span></div><div class="detail-actions"><button type="button" class="btn" data-close>Tutup</button><button type="button" class="btn pri" data-order="${escapeHTML(p.id)}">Pilih untuk Dipesan</button></div></div>
+          <div class="detail-heading"><div><h2>${escapeHTML(p.n)}</h2><span class="tag">${escapeHTML(p.tag)}</span><span class="code">${escapeHTML(p.id)} · ${escapeHTML(p.c)}</span><span class="detail-price">${p.price != null ? rp(p.price) : "Harga menyusul"}</span></div><div class="detail-actions"><button type="button" class="btn" data-close>Tutup</button><button type="button" class="btn pri" data-order="${escapeHTML(p.id)}">Pilih untuk Dipesan</button></div></div>
           <section class="detail-section"><h3>Spesifikasi</h3><div class="detail-table-wrap"><table class="detail-table"><tbody>${specInfo
             .map(([label, key]) => {
-              const value = p.detail[key] || "Menyusul";
+              const value = p.detail?.[key] || "Menyusul";
               return `<tr><th scope="row">${label}</th><td>${value === "Menyusul" ? `<span class="muted-todo">${escapeHTML(value)}</span>` : escapeHTML(value)}</td></tr>`;
             })
             .join("")}</tbody></table></div></section>
@@ -2538,10 +3371,10 @@
         const body = t
           .map(
             (s, i) =>
-              `<text x="50" y="${back ? 50 + i * 13 : 46}" text-anchor="middle" font-size="${back ? (p.id === "VOL-II" ? 14 : 7) : p.fr.length > 5 ? 8 : p.id === "LADS-PO" ? 24 : 6}" font-weight="700" fill="${p.ink}" font-family="${p.id === "X.06" ? "Georgia,serif" : "IBM Plex Sans,sans-serif"}">${s}</text>`,
+              `<text x="50" y="${back ? 50 + i * 13 : 46}" text-anchor="middle" font-size="${back ? (p.id === "VOL-II" ? 14 : 7) : p.fr.length > 5 ? 8 : p.id === "LADS-PO" ? 24 : 6}" font-weight="700" fill="${escapeHTML(p.ink)}" font-family="${p.id === "X.06" ? "Georgia,serif" : "IBM Plex Sans,sans-serif"}">${escapeHTML(s)}</text>`,
           )
           .join("");
-        return `<svg viewBox="0 0 100 110" role="img" aria-label="${p.n} ${back ? "belakang" : "depan"}"><path d="M30 8 L10 20 L2 42 L16 48 L22 40 L22 100 L78 100 L78 40 L84 48 L98 42 L90 20 L70 8 Q50 22 30 8Z" fill="${p.f}" stroke="#0003"/>${body}</svg>`;
+        return `<svg viewBox="0 0 100 110" role="img" aria-label="${escapeHTML(p.n)} ${back ? "belakang" : "depan"}"><path d="M30 8 L10 20 L2 42 L16 48 L22 40 L22 100 L78 100 L78 40 L84 48 L98 42 L90 20 L70 8 Q50 22 30 8Z" fill="${escapeHTML(p.f)}" stroke="#0003"/>${body}</svg>`;
       }
       let flt = "all";
       function cards() {
@@ -2554,7 +3387,7 @@
         $("#none").hidden = !!L.length;
         $("#grid").innerHTML = L.map(
           (p) =>
-            `<article class="pc"><div class="art"><img src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fb" hidden>${tee(p, 0)}${tee(p, 1)}</span></div><div class="pb"><span class="tag">${p.tag}</span><h3>${p.n}</h3><span class="code">${p.id} · ${p.c} · ${p.sz[0]}–${p.sz.at(-1)}</span><div class="price">${p.price ? rp(p.price) : "Harga menyusul"}</div><div style="font-size:14px;color:var(--mut)">${p.ex}</div><div class="row"><button class="btn" data-d="${p.id}">Lihat Detail</button><button class="btn pri" data-o="${p.id}">Pilih untuk Dipesan</button></div></div></article>`,
+            `<article class="pc"><div class="art"><img src="${escapeHTML(p.img)}" alt="${escapeHTML(p.n)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fb" hidden>${tee(p, 0)}${tee(p, 1)}</span></div><div class="pb"><span class="tag">${escapeHTML(p.tag)}</span><h3>${escapeHTML(p.n)}</h3><span class="code">${escapeHTML(p.id)} · ${escapeHTML(p.c)} · ${escapeHTML(p.sz[0])}–${escapeHTML(p.sz.at(-1))}</span><div class="price">${p.price != null ? rp(p.price) : "Harga menyusul"}</div><div style="font-size:14px;color:var(--mut)">${escapeHTML(p.ex)}</div><div class="row"><button class="btn" data-d="${escapeHTML(p.id)}">Lihat Detail</button><button class="btn pri" data-o="${escapeHTML(p.id)}">Pilih untuk Dipesan</button></div></div></article>`,
         ).join("");
       }
       $("#q").oninput = cards;
@@ -2645,21 +3478,25 @@
         "Paket diterima",
       ];
       const DT = (d) =>
-        new Intl.DateTimeFormat("id-ID", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        })
-          .format(new Date(d))
-          .replace(/(\d{2})\.(\d{2})$/, "$1:$2");
+        d && !Number.isNaN(new Date(d).getTime())
+          ? new Intl.DateTimeFormat("id-ID", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+              .format(new Date(d))
+              .replace(/(\d{2})\.(\d{2})$/, "$1:$2")
+          : "—";
       const DD = (d) =>
-        new Intl.DateTimeFormat("id-ID", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }).format(new Date(d));
+        d && !Number.isNaN(new Date(d).getTime())
+          ? new Intl.DateTimeFormat("id-ID", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            }).format(new Date(d))
+          : "—";
       const mask = (n, k) => {
         const a = n.trim().split(/\s+/),
           f = a[0];
@@ -2672,7 +3509,12 @@
         );
       };
       const days = (d) =>
-        Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(d)) / 864e5);
+        d && !Number.isNaN(new Date(d).getTime())
+          ? Math.floor(
+              (new Date().setHours(0, 0, 0, 0) - new Date(d)) / 864e5,
+            )
+          : 0;
+      let currentTrackingCode = "";
       function qs() {
         $("#qs").innerHTML = API
           ? ""
@@ -2693,7 +3535,7 @@
         try {
           kodes = await findOrders(query);
         } catch (err) {
-          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${err.message}</div>`;
+          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${escapeHTML(err.message)}</div>`;
           return;
         }
         if (!kodes.length) {
@@ -2716,7 +3558,7 @@
         });
       };
       async function show(raw) {
-        const k = raw.trim().toUpperCase();
+        const k = String(raw || "").trim().toUpperCase();
         const R = $("#res");
         if (!k) {
           R.innerHTML = `<div class="empty">Masukkan nama, nomor HP/WhatsApp, atau kode order untuk mencari pesanan.</div>`;
@@ -2727,20 +3569,22 @@
         try {
           o = await getOrder(k);
         } catch (err) {
-          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${err.message} Periksa koneksi lalu coba lagi.</div>`;
+          R.innerHTML = `<div class="empty"><b>Data belum bisa dimuat.</b><br>${escapeHTML(err.message)} Periksa koneksi lalu coba lagi.</div>`;
           return;
         }
         if (!o) {
-          R.innerHTML = `<div class="empty"><b>Kode “${k.replace(/</g, "")}” tidak ditemukan.</b><br>Periksa penulisan kode (format PO-001). Kode dikirim admin lewat WhatsApp setelah order dibuat.</div>`;
+          R.innerHTML = `<div class="empty"><b>Kode “${escapeHTML(k)}” tidak ditemukan.</b><br>Periksa penulisan kode (format PO-001). Kode dikirim admin lewat WhatsApp setelah order dibuat.</div>`;
           return;
         }
-        const E = o.E,
-          last = o.t.filter(Boolean).sort().at(-1);
+        currentTrackingCode = k;
+        const E = Math.max(0, Math.min(5, Number(o.E) || 0));
+        const timeline = Array.isArray(o.t) ? o.t : [null, null, null, null, null, null];
+        const last = timeline.filter(Boolean).sort().at(-1);
         const productInfo =
           P.find((product) => product.n === o.product) ||
           P.find((product) => String(o.item || "").includes(product.n));
         const itemDetails = productInfo
-          ? `<div class="pn item-details" style="margin-top:16px"><h3>Keterangan Barang</h3><p>${productInfo.spec}</p><p><b>Detail desain:</b> ${productInfo.bk}</p><p><b>Bonus:</b> ${productInfo.ex}</p></div>`
+          ? `<div class="pn item-details" style="margin-top:16px"><h3>Keterangan Barang</h3><p>${escapeHTML(productInfo.spec)}</p><p><b>Detail desain:</b> ${escapeHTML(productInfo.bk)}</p><p><b>Bonus:</b> ${escapeHTML(productInfo.ex)}</p></div>`
           : "";
         const unitPrice = Number(o.unitPrice) || 0;
         const total = Number(o.total) || 0;
@@ -2759,8 +3603,8 @@
         const tl = SG.map((s, j) => {
           const cls = j < E || E === 5 ? "done" : j === E ? "now" : "todo",
             sy = cls === "done" ? "✔" : cls === "now" ? "▶" : "○";
-          let w = o.t[j]
-            ? DT(o.t[j])
+          let w = timeline[j]
+            ? DT(timeline[j])
             : j === E
               ? E === 0
                 ? "Menunggu pembayaran"
@@ -2774,15 +3618,15 @@
               : "";
           return `<li class="${cls}"><span class="s">${sy}</span><span>${s}<small>${w}</small></span>${ph}</li>`;
         }).join("");
-        const lg = o.t
+        const lg = timeline
           .map((t, j) => (t ? [t, LG[j]] : 0))
           .filter(Boolean)
           .sort()
           .reverse()
           .map(([t, x]) => `<li>${DT(t)} — ${x}</li>`)
           .join("");
-        R.innerHTML = `${note ? `<p class="note">${note}</p>` : ""}<div class="rc"><h3>10.06 CLUB</h3><div class="c">STRUK PESANAN</div><hr>
-<dl class="kv"><dt>Kode</dt><dd><b>${k}</b></dd><dt>Pemesan</dt><dd>${o.nm}</dd><dt>Pesanan</dt><dd>${o.item}</dd><dt>Jumlah</dt><dd>${o.qty || "—"} pcs</dd><dt>Harga satuan</dt><dd>${hasPriceInfo ? (unitPrice ? rp(unitPrice) : "Menunggu konfirmasi admin") : "—"}</dd><dt>Total</dt><dd><b>${hasPriceInfo ? (total ? rp(total) : "Menunggu konfirmasi admin") : "—"}</b></dd><dt>Masuk</dt><dd>${DT(o.t[0])}</dd><dt>Est. selesai</dt><dd>${o.est ? DD(o.est) : "—"}</dd><dt>Pengiriman</dt><dd>${o.ship ? o.ship + (o.arr ? " · tiba " + DD(o.arr) : "") : "Resi: menunggu pengiriman"}</dd><dt>Update</dt><dd>${DT(last)}</dd></dl><hr>
+        R.innerHTML = `${note ? `<p class="note">${escapeHTML(note)}</p>` : ""}<div class="rc"><h3>10.06 CLUB</h3><div class="c">STRUK PESANAN</div><hr>
+<dl class="kv"><dt>Kode</dt><dd><b>${escapeHTML(k)}</b></dd><dt>Pemesan</dt><dd>${escapeHTML(o.nm)}</dd><dt>Pesanan</dt><dd>${escapeHTML(o.item)}</dd><dt>Jumlah</dt><dd>${escapeHTML(o.qty || "—")} pcs</dd><dt>Harga satuan</dt><dd>${hasPriceInfo ? (unitPrice ? rp(unitPrice) : "Menunggu konfirmasi admin") : "—"}</dd><dt>Total</dt><dd><b>${hasPriceInfo ? (total ? rp(total) : "Menunggu konfirmasi admin") : "—"}</b></dd><dt>Masuk</dt><dd>${DT(timeline[0])}</dd><dt>Est. selesai</dt><dd>${o.est ? DD(o.est) : "—"}</dd><dt>Pengiriman</dt><dd>${o.ship ? escapeHTML(o.ship) + (o.arr ? " · tiba " + DD(o.arr) : "") : "Resi: menunggu pengiriman"}</dd><dt>Update</dt><dd>${DT(last)}</dd></dl><hr>
 <span class="badge t-${TN[E]}">${ST[E]}</span><div class="seg t-${TN[E]}" aria-label="Progres ${E} dari 5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= E ? "on" : ""}"></i>`).join("")}</div><div class="c" style="text-align:left">${Math.round((E / 5) * 100)}% selesai</div>
 <div class="bc" aria-hidden="true">${bars}</div><div class="c">TERIMA KASIH!</div></div><div class="tear"></div>
 ${itemDetails}
@@ -2892,7 +3736,7 @@ ${itemDetails}
           },
           tot = () => {
             const q = P.find((x) => x.id === $("#fp").value);
-            $("#ft").textContent = q.price
+            $("#ft").textContent = q.price != null
               ? rp(q.price * (+$("#fq").value || 1))
               : "Dikonfirmasi admin (harga menyusul)";
           };
@@ -3085,6 +3929,781 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         };
         $("#dlg").showModal();
       }
+
+      function setAdminNotice(message, type = "") {
+        const notice = $("#admin-notice");
+        if (!notice) return;
+        notice.textContent = message;
+        notice.className = `admin-notice ${type}`.trim();
+      }
+      function adminSessionActive() {
+        return Boolean(
+          adminToken &&
+            storedAdminSession &&
+            storedAdminSession.expiresAt > Date.now(),
+        );
+      }
+      function saveAdminSession(token, expiresIn = 6 * 60 * 60 * 1000) {
+        storedAdminSession = {
+          token,
+          expiresAt: Date.now() + Math.min(Number(expiresIn) || 0, 6 * 60 * 60 * 1000),
+        };
+        sessionStorage.setItem(
+          ADMIN_SESSION_KEY,
+          JSON.stringify(storedAdminSession),
+        );
+        adminToken = token;
+        adminLoggedIn = true;
+      }
+      function clearAdminSession() {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        storedAdminSession = null;
+        adminToken = "";
+        adminLoggedIn = false;
+        adminOrders = [];
+        adminSelectedCode = "";
+        if (adminSyncTimer) clearInterval(adminSyncTimer);
+        adminSyncTimer = null;
+        $("#admin-app").hidden = true;
+      }
+      function openAdmin() {
+        if (adminSessionActive()) {
+          adminLoggedIn = true;
+          $("#admin-login-dialog").close();
+          $("#admin-app").hidden = false;
+          setAdminView(currentAdminView);
+          refreshAdminOrders({ quiet: true });
+          loadCatalog({ quiet: true });
+          if (adminSyncTimer) clearInterval(adminSyncTimer);
+          adminSyncTimer = setInterval(() => {
+            if (!$("#admin-app").hidden) refreshAdminOrders({ quiet: true });
+          }, 60000);
+          return;
+        }
+        clearAdminSession();
+        $("#admin-login-error").textContent = "";
+        $("#admin-login-dialog").showModal();
+      }
+      $("#admin-entry").onclick = (event) => {
+        event.preventDefault();
+        openAdmin();
+      };
+      $("#admin-footer-entry").onclick = (event) => {
+        event.preventDefault();
+        openAdmin();
+      };
+      $("#admin-password-toggle").onclick = () => {
+        const input = $("#admin-password");
+        const showPassword = input.type === "password";
+        input.type = showPassword ? "text" : "password";
+        $("#admin-password-toggle").textContent = showPassword ? "Sembunyikan" : "Lihat";
+        $("#admin-password-toggle").setAttribute(
+          "aria-label",
+          showPassword ? "Sembunyikan password" : "Tampilkan password",
+        );
+      };
+      $("#admin-login-form").onsubmit = async (event) => {
+        event.preventDefault();
+        const username = $("#admin-username").value.trim();
+        const password = $("#admin-password").value;
+        const button = event.submitter;
+        button.disabled = true;
+        button.textContent = "Memeriksa…";
+        $("#admin-login-error").textContent = "";
+        try {
+          if (username !== "10.06club" || password !== "12345678")
+            throw new Error("Username atau password admin salah.");
+          if (API) {
+            const result = await apiPost({
+              action: "adminLogin",
+              username,
+              password,
+            });
+            if (!result.ok || !result.token)
+              throw new Error(
+                result.err ||
+                  "Apps Script belum mendukung login admin. Perbarui Code.gs dan deploy New version.",
+              );
+            saveAdminSession(result.token, result.expiresIn);
+          } else {
+            saveAdminSession("local-only", 6 * 60 * 60 * 1000);
+          }
+          $("#admin-password").value = "";
+          openAdmin();
+        } catch (error) {
+          $("#admin-login-error").textContent =
+            error.message === "Username atau password admin salah."
+              ? error.message
+              : `${error.message} Jika integrasi baru dipasang, perbarui Code.gs dan deploy sebagai New version.`;
+        } finally {
+          button.disabled = false;
+          button.textContent = "Masuk ke Dashboard";
+        }
+      };
+      $("#admin-logout").onclick = clearAdminSession;
+      $("#admin-app").onclick = (event) => {
+        if (event.target.closest("[data-admin-close]")) clearAdminSession();
+        const nav = event.target.closest("[data-admin-view]");
+        if (nav) setAdminView(nav.dataset.adminView);
+        const action = event.target.closest("[data-order-action]");
+        if (action) handleAdminOrderAction(action.dataset.orderAction, action.dataset.code);
+        const catalogAction = event.target.closest("[data-catalog-action]");
+        if (catalogAction)
+          handleCatalogAction(catalogAction.dataset.catalogAction, catalogAction.dataset.id);
+      };
+      $("#admin-refresh").onclick = refreshCurrentAdminView;
+      $("#admin-view-content").addEventListener("input", (event) => {
+        if (event.target.id === "admin-order-search") renderOrderList();
+      });
+      $("#admin-view-content").addEventListener("change", (event) => {
+        if (
+          event.target.id === "admin-order-stage-filter" ||
+          event.target.id === "admin-order-late-filter"
+        )
+          renderOrderList();
+        if (event.target.id === "admin-stage-select") {
+          const shippingRequired = event.target.value === "4";
+          $("#admin-courier").required = shippingRequired;
+          $("#admin-tracking").required = shippingRequired;
+          $("#admin-shipping-required").hidden = !shippingRequired;
+        }
+      });
+
+      function setAdminView(view) {
+        currentAdminView = view;
+        const titles = {
+          overview: "Overview",
+          orders: "Update Pemesanan & Tracking",
+          catalog: "Katalog & Harga",
+          settings: "Pengaturan & API",
+        };
+        $("#admin-page-title").textContent = titles[view] || titles.overview;
+        $$(".admin-nav [data-admin-view]").forEach((button) => {
+          if (button.dataset.adminView === view)
+            button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        if (view === "overview") renderAdminOverview();
+        else if (view === "orders") renderAdminOrders();
+        else if (view === "catalog") renderAdminCatalog();
+        else renderAdminSettings();
+      }
+      function renderStageDonut(counts) {
+        const colors = ["#777780", "#9d8bff", "#6db3ff", "#f0bf68", "#f08c62", "#62c99b"];
+        const total = counts.reduce((sum, count) => sum + count, 0);
+        let angle = 0;
+        const stops = counts
+          .map((count, index) => {
+            const start = angle;
+            angle += total ? (count / total) * 360 : 0;
+            return `${colors[index]} ${start}deg ${angle}deg`;
+          })
+          .join(", ");
+        const background = total ? `conic-gradient(${stops})` : "#29292e";
+        const legend = ST.map(
+          (label, index) =>
+            `<li><i style="background:${colors[index]}"></i><span>${escapeHTML(label)}</span><b>${counts[index]}</b></li>`,
+        ).join("");
+        return `<div class="admin-donut-layout"><div class="admin-donut" role="img" aria-label="Distribusi ${total} order berdasarkan tahap" style="background:${background}"><div class="admin-donut-hole"><strong>${total}</strong><span>order</span></div></div><ul class="admin-chart-legend">${legend}</ul></div>`;
+      }
+      function renderOrderTrend(orders) {
+        const byDate = new Map();
+        orders.forEach((order) => {
+          const value = order.t?.[0] || order.updatedAt;
+          if (!value) return;
+          const date = new Date(value);
+          if (Number.isNaN(date.getTime())) return;
+          const key = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0"),
+          ].join("-");
+          byDate.set(key, (byDate.get(key) || 0) + 1);
+        });
+        const entries = [...byDate.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-7);
+        if (!entries.length)
+          return `<div class="admin-empty-chart">Belum ada data tanggal order untuk ditampilkan.</div>`;
+        const max = Math.max(1, ...entries.map(([, count]) => count));
+        const points = entries.map(([date, count], index) => ({
+          date,
+          count,
+          x: entries.length === 1 ? 320 : 48 + (index * 544) / (entries.length - 1),
+          y: 160 - (count / max) * 120,
+        }));
+        const coordinates = points.map(({ x, y }) => `${x},${y}`).join(" ");
+        const area = `M ${points[0].x} 160 L ${points.map(({ x, y }) => `${x} ${y}`).join(" L ")} L ${points.at(-1).x} 160 Z`;
+        const grid = [40, 80, 120, 160]
+          .map((y) => `<line class="gridline" x1="42" y1="${y}" x2="602" y2="${y}"></line>`)
+          .join("");
+        const labels = points
+          .map(({ date, count, x, y }) => {
+            const day = new Intl.DateTimeFormat("id-ID", {
+              day: "2-digit",
+              month: "short",
+              timeZone: "UTC",
+            }).format(new Date(`${date}T12:00:00Z`));
+            return `<circle class="trend-point" cx="${x}" cy="${y}" r="5"><title>${count} order · ${escapeHTML(day)}</title></circle><text class="value-label" x="${x}" y="${y - 10}" text-anchor="middle">${count}</text><text class="axis-label" x="${x}" y="190" text-anchor="middle">${escapeHTML(day)}</text>`;
+          })
+          .join("");
+        return `<svg class="admin-svg-chart" viewBox="0 0 640 210" role="img" aria-label="Grafik jumlah order pada tujuh tanggal order terbaru">${grid}<path class="trend-area" d="${area}"></path><polyline class="trend-line" points="${coordinates}"></polyline>${labels}</svg>`;
+      }
+      function compactRupiah(value) {
+        if (value >= 1000000)
+          return `Rp${(value / 1000000).toFixed(1).replace(/\.0$/, "")} jt`;
+        if (value >= 1000)
+          return `Rp${(value / 1000).toFixed(0)} rb`;
+        return `Rp${Math.round(value)}`;
+      }
+      function renderRevenueByStage(orders) {
+        const values = ST.map((_, stage) =>
+          orders.reduce(
+            (sum, order) =>
+              Number(order.E) === stage
+                ? sum + (Number(order.total) || 0)
+                : sum,
+            0,
+          ),
+        );
+        if (!orders.length)
+          return `<div class="admin-empty-chart">Belum ada data omzet untuk ditampilkan.</div>`;
+        const max = Math.max(1, ...values);
+        const bars = values
+          .map((value, stage) => {
+            const x = 50 + stage * 96;
+            const height = (value / max) * 118;
+            const y = 164 - height;
+            return `<rect x="${x}" y="${y}" width="48" height="${height}" rx="5" fill="#b9a7ff"><title>${escapeHTML(ST[stage])}: ${rp(value)}</title></rect><text class="value-label" x="${x + 24}" y="${Math.max(28, y - 8)}" text-anchor="middle">${compactRupiah(value)}</text><text class="axis-label" x="${x + 24}" y="188" text-anchor="middle">Tahap ${stage}</text>`;
+          })
+          .join("");
+        return `<svg class="admin-svg-chart" viewBox="0 0 640 210" role="img" aria-label="Grafik estimasi omzet per tahap pesanan"><line class="gridline" x1="36" y1="164" x2="614" y2="164"></line>${bars}</svg>`;
+      }
+      function renderAdminOverview() {
+        const active = adminOrders.filter((order) => order.E > 0 && order.E < 5);
+        const late = adminOrders.filter(
+          (order) =>
+            (order.E < 4 && days(order.est) > 0) ||
+            (order.E === 4 && days(order.arr) > 0),
+        );
+        const revenue = adminOrders.reduce(
+          (sum, order) => sum + (Number(order.total) || 0),
+          0,
+        );
+        const counts = ST.map(
+          (_, stage) => adminOrders.filter((order) => Number(order.E) === stage).length,
+        );
+        const maxCount = Math.max(1, ...counts);
+        const recent = [...adminOrders]
+          .sort((a, b) =>
+            String(b.updatedAt || b.t?.[Number(b.E)] || "").localeCompare(
+              String(a.updatedAt || a.t?.[Number(a.E)] || ""),
+            ),
+          )
+          .slice(0, 8);
+        $("#admin-view-content").innerHTML = `
+          <div class="admin-kpis">
+            <article class="admin-kpi"><span>Total Order</span><strong>${adminOrders.length}</strong></article>
+            <article class="admin-kpi"><span>Order Aktif</span><strong>${active.length}</strong></article>
+            <article class="admin-kpi"><span>Order Terlambat</span><strong>${late.length}</strong></article>
+            <article class="admin-kpi"><span>Total Katalog</span><strong>${P.length}</strong></article>
+            <article class="admin-kpi"><span>Estimasi Omzet</span><strong>${rp(revenue)}</strong></article>
+          </div>
+          <div class="admin-panels">
+            <section class="admin-card"><h3>Distribusi Tahap 0–5</h3><div class="admin-stage-bars">${ST.map((label, stage) => `<div class="admin-stage-row"><span>${escapeHTML(label)}</span><span class="admin-stage-track"><i style="width:${Math.round((counts[stage] / maxCount) * 100)}%"></i></span><b>${counts[stage]}</b></div>`).join("")}</div></section>
+            <section class="admin-card"><h3>Log Update Terbaru</h3>${recent.length ? `<ul class="admin-log">${recent.map((order) => `<li><b>${escapeHTML(order.code)}</b> · ${escapeHTML(order.name)} — ${escapeHTML(ST[order.E] || ST[0])}<br><span class="admin-muted">${escapeHTML(DT(order.updatedAt || order.t?.[order.E]))}</span></li>`).join("")}</ul>` : `<p class="admin-empty">Belum ada data order. Tekan Refresh untuk sinkronisasi.</p>`}</section>
+          </div>`;
+        $("#admin-view-content").insertAdjacentHTML(
+          "beforeend",
+          `<div class="admin-chart-grid">
+            <section class="admin-card"><h3>Komposisi Status Order</h3>${renderStageDonut(counts)}</section>
+            <section class="admin-card"><h3>Order pada Tanggal Terbaru</h3>${renderOrderTrend(adminOrders)}</section>
+            <section class="admin-card"><h3>Estimasi Omzet per Tahap</h3>${renderRevenueByStage(adminOrders)}</section>
+          </div>`,
+        );
+      }
+      function renderAdminOrders() {
+        $("#admin-view-content").innerHTML = `
+          <p class="admin-muted">Cari kode PO, nama, nomor WhatsApp, tahap, atau pesanan terlambat. Simpan perubahan akan memperbarui Google Sheets dan tampilan Tracking Pesanan.</p>
+          <div class="admin-toolbar">
+            <input id="admin-order-search" type="search" placeholder="Cari PO, nama, atau nomor WA" aria-label="Cari pesanan">
+            <select id="admin-order-stage-filter" aria-label="Filter tahap"><option value="">Semua tahap</option>${ST.map((label, stage) => `<option value="${stage}">${escapeHTML(label)}</option>`).join("")}</select>
+            <select id="admin-order-late-filter" aria-label="Filter keterlambatan"><option value="">Semua jadwal</option><option value="late">Terlambat</option><option value="ontime">Tidak terlambat</option></select>
+          </div>
+          <div id="admin-order-list" class="admin-order-list"></div>`;
+        renderOrderList();
+      }
+      function renderOrderList() {
+        const list = $("#admin-order-list");
+        if (!list) return;
+        const query = ($("#admin-order-search")?.value || "").trim().toLowerCase();
+        const stage = $("#admin-order-stage-filter")?.value || "";
+        const lateFilter = $("#admin-order-late-filter")?.value || "";
+        const filtered = adminOrders.filter((order) => {
+          const isLate =
+            (order.E < 4 && days(order.est) > 0) ||
+            (order.E === 4 && days(order.arr) > 0);
+          const text = `${order.code} ${order.name} ${order.whatsapp} ${order.product} ${order.E} ${ST[order.E] || ""}`.toLowerCase();
+          const phoneQuery =
+            /^[\d+\s().-]+$/.test(query) && normalizePhone(query).length > 0;
+          const phoneMatches =
+            phoneQuery &&
+            normalizePhone(order.whatsapp || "").includes(normalizePhone(query));
+          return (
+            (!query || text.includes(query) || phoneMatches) &&
+            (stage === "" || Number(order.E) === Number(stage)) &&
+            (!lateFilter || (lateFilter === "late" ? isLate : !isLate))
+          );
+        });
+        list.innerHTML = filtered.length
+          ? filtered
+              .map(
+                (order) => `<article class="admin-order">
+                  <div><h3>${escapeHTML(order.code)} · ${escapeHTML(order.name)}</h3>
+                    <p>${escapeHTML(order.whatsapp)} · ${escapeHTML(order.city || "—")}</p>
+                    <p>${escapeHTML(order.item)} · ${escapeHTML(ST[order.E] || ST[0])} · ${escapeHTML(order.paymentStatus || "Menunggu Pembayaran")}</p>
+                    <p>${order.ship ? `Resi: ${escapeHTML(order.ship)}` : "Belum ada resi"}${(order.E < 4 && days(order.est) > 0) || (order.E === 4 && days(order.arr) > 0) ? ` · <span class="admin-required">Terlambat</span>` : ""}</p>
+                  </div>
+                  <div class="admin-actions">
+                    <button type="button" class="admin-btn" data-order-action="edit" data-code="${escapeHTML(order.code)}">Update</button>
+                    <button type="button" class="admin-btn" data-order-action="copy" data-code="${escapeHTML(order.code)}">Salin Pesan WA</button>
+                    <button type="button" class="admin-btn" data-order-action="track" data-code="${escapeHTML(order.code)}">Lihat di Tracking</button>
+                  </div>
+                </article>`,
+              )
+              .join("")
+          : `<p class="admin-empty">Tidak ada pesanan yang cocok. Tekan Refresh untuk menarik data terbaru dari Google Sheets.</p>`;
+        if (adminSelectedCode) {
+          const selected = adminOrders.find((order) => order.code === adminSelectedCode);
+          if (selected) list.insertAdjacentHTML("beforeend", renderOrderEditor(selected));
+        }
+      }
+      function renderOrderEditor(order) {
+        const stage = Math.max(0, Math.min(5, Number(order.E) || 0));
+        const photos = Array.isArray(order.p) ? order.p : [false, false, false];
+        return `<section class="admin-form-card"><h3>Perbarui ${escapeHTML(order.code)}</h3>
+          <form id="admin-order-form" data-code="${escapeHTML(order.code)}">
+            <div class="admin-form-grid">
+              <label class="admin-label">Tahap produksi
+                <select id="admin-stage-select" name="E">${ST.map((label, index) => `<option value="${index}" ${index === stage ? "selected" : ""}>${escapeHTML(label)}</option>`).join("")}</select>
+              </label>
+              <label class="admin-label">Status pembayaran
+                <select name="paymentStatus">${["Menunggu Pembayaran", "DP", "Lunas", "Pembayaran Ditolak"].map((status) => `<option ${status === order.paymentStatus ? "selected" : ""}>${escapeHTML(status)}</option>`).join("")}</select>
+              </label>
+              <fieldset class="admin-label wide"><legend>Bukti foto per tahap</legend><div class="admin-checks">${["Desain", "Sablon", "QC"].map((label, index) => `<label><input type="checkbox" name="photo-${index}" ${photos[index] ? "checked" : ""}> ${label}</label>`).join("")}</div></fieldset>
+              <label class="admin-label">Ekspedisi <span class="admin-required" id="admin-shipping-required" ${stage === 4 ? "" : "hidden"}>Wajib saat status Dikirim</span>
+                <input id="admin-courier" name="courier" value="${escapeHTML(order.courier || "")}" placeholder="JNE, J&T, SiCepat" ${stage === 4 ? "required" : ""}>
+              </label>
+              <label class="admin-label">Nomor resi
+                <input id="admin-tracking" name="tracking" value="${escapeHTML(order.tracking || "")}" placeholder="Nomor resi" ${stage === 4 ? "required" : ""}>
+              </label>
+              <label class="admin-label">Estimasi selesai
+                <input name="est" type="date" value="${escapeHTML(order.est || "")}">
+              </label>
+              <label class="admin-label">Estimasi tiba
+                <input name="arr" type="date" value="${escapeHTML(order.arr || "")}">
+              </label>
+              <label class="admin-label wide">Catatan admin
+                <textarea name="note" rows="3" maxlength="1000">${escapeHTML(order.note || "")}</textarea>
+              </label>
+            </div>
+            <div class="admin-actions" style="margin-top:14px">
+              <button type="button" class="admin-btn" data-order-action="cancel-edit">Batal</button>
+              <button type="submit" class="admin-btn primary">Simpan & Sync Tracking</button>
+            </div>
+          </form>
+        </section>`;
+      }
+      async function handleAdminOrderAction(action, code) {
+        if (action === "edit") {
+          adminSelectedCode = code;
+          renderOrderList();
+          $("#admin-order-form")?.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        if (action === "cancel-edit") {
+          adminSelectedCode = "";
+          renderOrderList();
+          return;
+        }
+        const order = adminOrders.find((item) => item.code === code);
+        if (!order) return;
+        if (action === "track") {
+          $("#admin-app").hidden = true;
+          $("#track-query").value = code;
+          $("#tracking").scrollIntoView({ behavior: "smooth" });
+          await show(code);
+          return;
+        }
+        if (action === "copy") {
+          const stageLabel = ST[order.E] || ST[0];
+          const shipment = order.ship ? ` Resi: ${order.ship}.` : "";
+          const estimate = order.arr ? ` Estimasi tiba: ${DD(order.arr)}.` : "";
+          const message = `Halo ${order.name}, update pesanan ${order.code}: ${stageLabel}.${shipment}${estimate} Terima kasih, 10.06 CLUB.`;
+          try {
+            await navigator.clipboard.writeText(message);
+            setAdminNotice(`Pesan WhatsApp untuk ${code} berhasil disalin.`, "success");
+          } catch (error) {
+            setAdminNotice(`Tidak dapat menyalin pesan: ${error.message}`, "");
+          }
+        }
+      }
+      $("#admin-view-content").addEventListener("submit", async (event) => {
+        if (event.target.id !== "admin-order-form") return;
+        event.preventDefault();
+        if (!event.target.reportValidity()) return;
+        const formData = new FormData(event.target);
+        const code = event.target.dataset.code;
+        const stage = Number(formData.get("E"));
+        const payload = {
+          action: "updateOrder",
+          token: adminToken,
+          kode: code,
+          E: stage,
+          courier: String(formData.get("courier") || "").trim(),
+          tracking: String(formData.get("tracking") || "").trim(),
+          ship: [
+            String(formData.get("courier") || "").trim(),
+            String(formData.get("tracking") || "").trim(),
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          est: String(formData.get("est") || ""),
+          arr: String(formData.get("arr") || ""),
+          p: [0, 1, 2].map((index) => formData.get(`photo-${index}`) === "on"),
+          paymentStatus: String(formData.get("paymentStatus") || ""),
+          note: String(formData.get("note") || "").trim(),
+        };
+        const submit = event.submitter;
+        submit.disabled = true;
+        submit.textContent = "Menyimpan…";
+        try {
+          let updated;
+          if (API) {
+            const result = await apiPost(payload);
+            if (!result.ok || !result.o)
+              throw new Error(
+                result.err ||
+                  "Apps Script versi lama belum mendukung updateOrder. Perbarui Code.gs lalu deploy New version.",
+              );
+            updated = result.o;
+          } else {
+            const previous = adminOrders.find((order) => order.code === code);
+            updated = {
+              ...previous,
+              E: stage,
+              courier: payload.courier,
+              tracking: payload.tracking,
+              ship: payload.ship,
+              est: payload.est,
+              arr: payload.arr,
+              p: payload.p,
+              paymentStatus: payload.paymentStatus,
+              note: payload.note,
+              updatedAt: new Date().toISOString(),
+            };
+            const localOrder = O[code] || {};
+            O[code] = {
+              ...localOrder,
+              E: stage,
+              t: localOrder.t || [new Date().toISOString(), null, null, null, null, null],
+              p: payload.p,
+              est: payload.est,
+              arr: payload.arr,
+              ship: payload.ship,
+            };
+          }
+          adminOrders = adminOrders.map((order) =>
+            order.code === code ? updated : order,
+          );
+          const trackingOrder = O[code] || {};
+          O[code] = {
+            ...trackingOrder,
+            nm: mask(updated.name || orderNameFromMask(trackingOrder.nm), updated.city || ""),
+            customerName: updated.name || "",
+            whatsapp: updated.whatsapp || "",
+            item: updated.item,
+            product: updated.product,
+            qty: updated.qty,
+            unitPrice: updated.unitPrice,
+            total: updated.total,
+            E: updated.E,
+            t: updated.t || trackingOrder.t,
+            p: updated.p,
+            est: updated.est,
+            ship: updated.ship,
+            arr: updated.arr,
+          };
+          adminSelectedCode = "";
+          renderOrderList();
+          setAdminNotice(`Pesanan ${code} tersimpan. Tracking diperbarui.`, "success");
+          if (currentTrackingCode === code) await show(code);
+        } catch (error) {
+          setAdminNotice(
+            `${error.message} Perubahan lokal tidak disimpan; periksa Apps Script deployment dan coba lagi.`,
+          );
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Simpan & Sync Tracking";
+        }
+      });
+      function orderNameFromMask(value) {
+        return String(value || "Pelanggan").replace(/\s+\([^)]*\)$/, "");
+      }
+      async function refreshAdminOrders({ quiet = false } = {}) {
+        if (!adminSessionActive()) {
+          clearAdminSession();
+          $("#admin-login-error").textContent =
+            "Sesi admin kedaluwarsa. Silakan login kembali.";
+          $("#admin-login-dialog").showModal();
+          return;
+        }
+        if (!API) {
+          adminOrders = Object.entries(O).map(([code, order]) => ({
+            code,
+            name: order.customerName || order.nm || "Pelanggan",
+            whatsapp: order.whatsapp || "",
+            city: "",
+            product: order.product || "",
+            item: order.item || "",
+            qty: order.qty || 1,
+            unitPrice: Number(order.unitPrice) || 0,
+            total: Number(order.total) || 0,
+            E: Number(order.E) || 0,
+            t: order.t || [],
+            p: order.p || [],
+            est: order.est || "",
+            ship: order.ship || "",
+            courier: "",
+            tracking: "",
+            arr: order.arr || "",
+            paymentStatus: order.paymentStatus || "Menunggu Pembayaran",
+            note: order.note || "",
+            updatedAt: "",
+          }));
+        } else {
+          try {
+            const result = await apiPost({
+              action: "orders",
+              token: adminToken,
+            });
+            if (!result.ok || !Array.isArray(result.orders))
+              throw new Error(
+                result.err ||
+                  "Apps Script versi lama belum mendukung daftar admin. Perbarui Code.gs dan deploy New version.",
+              );
+            adminOrders = result.orders;
+          } catch (error) {
+            setAdminNotice(
+              `${error.message} Pastikan Code.gs terbaru telah di-deploy.`,
+            );
+            return;
+          }
+        }
+        if (currentAdminView === "overview") renderAdminOverview();
+        else if (currentAdminView === "orders") renderOrderList();
+        if (!quiet) setAdminNotice("Data pesanan berhasil disinkronkan.", "success");
+      }
+      function renderAdminCatalog() {
+        $("#admin-view-content").innerHTML = `
+          <p class="admin-muted">Harga kosong berarti “Harga menyusul”. Simpan ke Google Sheets terlebih dahulu; cache lokal baru diperbarui setelah server menyatakan berhasil.</p>
+          <form id="admin-catalog-form" class="admin-catalog-form">
+            <label class="admin-label">ID<input name="id" required maxlength="100" placeholder="VOL-III"></label>
+            <label class="admin-label">Desain<input name="design" maxlength="160"></label>
+            <label class="admin-label">Nama produk<input name="n" required maxlength="160"></label>
+            <label class="admin-label">Warna<input name="c" maxlength="80"></label>
+            <label class="admin-label">Harga (kosong = menyusul)<input name="price" type="number" min="0" step="1"></label>
+            <label class="admin-label">Tag<input name="tag" maxlength="100"></label>
+            <label class="admin-label">Ukuran (pisahkan koma)<input name="sz" placeholder="S, M, L, XL"></label>
+            <label class="admin-label">URL/path gambar<input name="img" maxlength="500" placeholder="batch1.jpeg"></label>
+            <label class="admin-label">Spesifikasi<input name="spec" maxlength="1000"></label>
+            <label class="admin-label">Bonus<input name="ex" maxlength="500"></label>
+            <label class="admin-label">Detail desain<input name="bk" maxlength="500"></label>
+            <label class="admin-label wide">Detail spesifikasi (JSON)<textarea name="detail" rows="3" placeholder='{"bahan":"Cotton Combed"}'></textarea></label>
+            <label class="admin-checks"><input type="checkbox" name="po"> Pre-Order</label>
+            <button type="submit" class="admin-btn primary">Tambah / Simpan Katalog</button>
+          </form>
+          <div id="admin-catalog-list" class="admin-catalog-list"></div>`;
+        renderCatalogList();
+      }
+      function renderCatalogList() {
+        const list = $("#admin-catalog-list");
+        if (!list) return;
+        list.innerHTML = P.length
+          ? P.map(
+              (product) => `<article class="admin-catalog-row">
+                <div><strong>${escapeHTML(product.n)} · ${escapeHTML(product.id)}</strong><small>${escapeHTML(product.c)} · ${product.po ? "Pre-Order" : "Ready"} · ${escapeHTML(product.tag)}</small></div>
+                <input type="number" min="0" step="1" aria-label="Harga ${escapeHTML(product.n)}" data-catalog-price="${escapeHTML(product.id)}" value="${product.price == null ? "" : escapeHTML(product.price)}" placeholder="Menyusul">
+                <button type="button" class="admin-btn" data-catalog-action="price" data-id="${escapeHTML(product.id)}">Simpan Harga</button>
+                <button type="button" class="admin-btn" data-catalog-action="po" data-id="${escapeHTML(product.id)}">${product.po ? "Matikan PO" : "Aktifkan PO"}</button>
+                <button type="button" class="admin-btn danger" data-catalog-action="delete" data-id="${escapeHTML(product.id)}">Hapus</button>
+              </article>`,
+            ).join("")
+          : `<p class="admin-empty">Belum ada produk katalog.</p>`;
+      }
+      $("#admin-view-content").addEventListener("submit", async (event) => {
+        if (event.target.id !== "admin-catalog-form") return;
+        event.preventDefault();
+        if (!event.target.reportValidity()) return;
+        const formData = new FormData(event.target);
+        let detail = {};
+        try {
+          detail = formData.get("detail")
+            ? JSON.parse(String(formData.get("detail")))
+            : {};
+          if (!detail || typeof detail !== "object" || Array.isArray(detail))
+            throw new Error("Detail spesifikasi harus berupa objek JSON.");
+        } catch (error) {
+          setAdminNotice(`Detail JSON tidak valid: ${error.message}`);
+          return;
+        }
+        const product = catalogProduct({
+          id: String(formData.get("id") || "").trim(),
+          design: String(formData.get("design") || "").trim(),
+          n: String(formData.get("n") || "").trim(),
+          c: String(formData.get("c") || "").trim(),
+          price: String(formData.get("price") || "").trim(),
+          tag: String(formData.get("tag") || "").trim(),
+          po: formData.get("po") === "on" ? 1 : 0,
+          sz: String(formData.get("sz") || "")
+            .split(/[|,]/)
+            .map((size) => size.trim())
+            .filter(Boolean),
+          img: String(formData.get("img") || "").trim(),
+          spec: String(formData.get("spec") || "").trim(),
+          ex: String(formData.get("ex") || "").trim(),
+          bk: String(formData.get("bk") || "").trim(),
+          detail,
+        });
+        try {
+          await saveCatalogProduct(product);
+          event.target.reset();
+          setAdminNotice(`Katalog ${product.id} berhasil disimpan.`, "success");
+        } catch (error) {
+          setAdminNotice(
+            `${error.message} Data lokal tidak ditimpa karena sinkronisasi gagal.`,
+          );
+        }
+      });
+      async function saveCatalogProduct(product) {
+        if (API) {
+          const result = await apiPost({
+            action: "upsertCatalog",
+            token: adminToken,
+            product,
+            seed: catalogManaged ? undefined : P,
+          });
+          if (!result.ok || !Array.isArray(result.catalog))
+            throw new Error(
+              result.err ||
+                "Apps Script versi lama belum mendukung upsertCatalog. Perbarui Code.gs dan deploy New version.",
+            );
+          catalogManaged = Boolean(result.managed);
+          applyCatalog(result.catalog);
+          writeCatalogCache(result.catalog);
+        } else {
+          const next = P.filter((item) => item.id !== product.id).concat(product);
+          catalogManaged = true;
+          applyCatalog(next);
+          writeCatalogCache(next);
+        }
+        renderCatalogList();
+      }
+      async function handleCatalogAction(action, id) {
+        const product = P.find((item) => item.id === id);
+        if (!product) return;
+        try {
+          if (action === "price") {
+            const input = $(`[data-catalog-price="${CSS.escape(id)}"]`);
+            const value = input.value.trim();
+            if (value && (!Number.isFinite(Number(value)) || Number(value) < 0))
+              throw new Error("Harga harus angka nol ke atas atau kosong.");
+            await saveCatalogProduct({
+              ...product,
+              price: value ? Number(value) : null,
+            });
+            setAdminNotice(`Harga ${id} berhasil diperbarui.`, "success");
+          } else if (action === "po") {
+            await saveCatalogProduct({ ...product, po: product.po ? 0 : 1 });
+            setAdminNotice(`Status Pre-Order ${id} berhasil diperbarui.`, "success");
+          } else if (action === "delete") {
+            if (!window.confirm(`Hapus produk ${product.n} dari katalog?`)) return;
+            if (API) {
+              const result = await apiPost({
+                action: "deleteCatalog",
+                token: adminToken,
+                id,
+                seed: catalogManaged ? undefined : P,
+              });
+              if (!result.ok || !Array.isArray(result.catalog))
+                throw new Error(
+                  result.err ||
+                    "Apps Script versi lama belum mendukung deleteCatalog. Perbarui Code.gs dan deploy New version.",
+                );
+              catalogManaged = Boolean(result.managed);
+              applyCatalog(result.catalog);
+              writeCatalogCache(result.catalog);
+            } else {
+              const next = P.filter((item) => item.id !== id);
+              catalogManaged = true;
+              applyCatalog(next);
+              writeCatalogCache(next);
+            }
+            renderCatalogList();
+            setAdminNotice(`Produk ${id} telah dihapus dari katalog.`, "success");
+          }
+        } catch (error) {
+          setAdminNotice(
+            `${error.message} Perubahan lokal tidak disimpan karena sinkronisasi gagal.`,
+          );
+        }
+      }
+      function renderAdminSettings() {
+        $("#admin-view-content").innerHTML = `
+          <section class="admin-card">
+            <h3>Koneksi Google Apps Script</h3>
+            <p class="admin-muted">Endpoint aktif diuji melalui GET <code>action=catalog</code>. Daftar order dan aksi tulis hanya tersedia sesudah backend memvalidasi sesi admin.</p>
+            <div class="admin-actions"><button type="button" class="admin-btn primary" id="admin-test-api">Uji Koneksi API</button><button type="button" class="admin-btn" id="admin-refresh-catalog">Refresh Katalog</button></div>
+            <p id="admin-api-result" class="admin-muted" role="status"></p>
+          </section>
+          <section class="admin-card" style="margin-top:14px">
+            <h3>Code.gs siap dipasang</h3>
+            <p class="admin-muted">Backend lengkap berada pada file <b>Code.gs</b> di workspace. Tempel seluruh isinya di Extensions → Apps Script, jalankan <code>setupSheets()</code>, lalu Deploy → Manage deployments → Edit → New version. Pastikan akses Web App sesuai kebijakan akun.</p>
+            <p class="admin-muted">Sesi admin berlaku maksimal 6 jam dan diverifikasi oleh Apps Script. Username/password tetap tertulis di JavaScript browser sesuai permintaan sehingga bukan rahasia; untuk penggunaan produksi, gunakan autentikasi server yang tidak membagikan kredensial pada klien.</p>
+          </section>`;
+        $("#admin-test-api").onclick = testAdminApi;
+        $("#admin-refresh-catalog").onclick = async () => {
+          await loadCatalog();
+          renderCatalogList();
+        };
+      }
+      async function testAdminApi() {
+        const resultNode = $("#admin-api-result");
+        resultNode.textContent = "Memeriksa koneksi…";
+        try {
+          const result = await apiGet({ action: "catalog" });
+          if (!result.ok || !Array.isArray(result.catalog))
+            throw new Error(
+              result.err || "Format katalog tidak cocok; backend mungkin belum diperbarui.",
+            );
+          resultNode.textContent = `Terhubung. ${result.catalog.length} produk terbaca dari sheet Catalog.`;
+          resultNode.style.color = "#78d6a5";
+        } catch (error) {
+          resultNode.textContent = `${error.message} Pastikan URL /exec benar, Code.gs terbaru sudah di-deploy, dan Web App dapat diakses.`;
+          resultNode.style.color = "#ff9a9a";
+        }
+      }
+      async function refreshCurrentAdminView() {
+        if (currentAdminView === "catalog") {
+          const loaded = await loadCatalog();
+          renderCatalogList();
+          if (loaded) setAdminNotice("Katalog berhasil diperbarui.", "success");
+          return;
+        }
+        await refreshAdminOrders();
+        if (currentAdminView === "settings") await testAdminApi();
+      }
+
+      loadCatalog({ quiet: true });
+      if (adminLoggedIn) openAdmin();
       cards();
       qs();
       show("");

@@ -11,14 +11,34 @@
  * 7. Deploy > New deployment > Web app.
  *    Execute as: Me
  *    Who has access: Anyone (atau pilihan akses yang sesuai kebutuhan).
- * 8. Salin URL /exec ke GAS_URL di server.js.
+ * 8. Salin URL /exec ke API di index.html (atau GAS_URL di server.js).
  *
- * Catatan: Endpoint ini hanya mengembalikan data tracking yang aman untuk pelanggan.
- * Nomor WhatsApp dan alamat lengkap tidak pernah dikirim melalui endpoint tracking.
+ * Endpoint tracking publik hanya mengembalikan data tersamarkan. Daftar admin
+ * memerlukan token sesi yang diterbitkan sesudah kredensial divalidasi di sini.
  */
 
 const ORDERS_SHEET = "Orders";
+const CATALOG_SHEET = "Catalog";
 const DASHBOARD_SHEET = "Dashboard";
+const ADMIN_USERNAME = "10.06club";
+const ADMIN_PASSWORD = "12345678";
+const ADMIN_SESSION_TTL_MS = 6 * 60 * 60 * 1000;
+const CATALOG_HEADERS = [
+  "id",
+  "design",
+  "n",
+  "c",
+  "price",
+  "tag",
+  "po",
+  "sz",
+  "img",
+  "spec",
+  "ex",
+  "bk",
+  "detail",
+  "updated_at",
+];
 const ORDER_STATUSES = [
   "Menunggu status",
   "1 - Antrean Desain",
@@ -59,6 +79,9 @@ const HEADERS = [
   "catatan_seller",
   "maps_url",
   "metode_pembayaran",
+  "status_pembayaran",
+  "catatan_admin",
+  "updated_at",
 ];
 
 function setupSheets() {
@@ -78,6 +101,7 @@ function setupSheets() {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   migrateHeaders();
+  getCatalogSheet_();
   formatOrdersSheet_(sh);
   setupAdminDashboard_(ss);
   return "Sheet Orders dan Dashboard admin siap digunakan.";
@@ -134,6 +158,7 @@ function migrateHeaders() {
 function setupAdminDashboard() {
   const sh = getSheet_();
   migrateHeaders();
+  getCatalogSheet_();
   formatOrdersSheet_(sh);
   setupAdminDashboard_(sh.getParent());
   return "Dashboard admin berhasil diperbarui.";
@@ -375,8 +400,431 @@ function json_(obj) {
   );
 }
 
+function getCatalogSheet_() {
+  const ss = SpreadsheetApp.openById(
+    PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID"),
+  );
+  let sh = ss.getSheetByName(CATALOG_SHEET);
+  if (!sh) sh = ss.insertSheet(CATALOG_SHEET);
+  const current =
+    sh.getLastColumn() > 0
+      ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String)
+      : [];
+  const missing = CATALOG_HEADERS.filter((header) => !current.includes(header));
+  if (!current.length) {
+    sh.getRange(1, 1, 1, CATALOG_HEADERS.length).setValues([CATALOG_HEADERS]);
+    sh.setFrozenRows(1);
+  } else if (missing.length) {
+    sh.getRange(1, sh.getLastColumn() + 1, 1, missing.length).setValues([missing]);
+  }
+  return sh;
+}
+
+function getCatalog_() {
+  const sh = getCatalogSheet_();
+  if (sh.getLastRow() < 2) return [];
+  const values = sh.getDataRange().getValues();
+  const headers = values[0].map(String);
+  const idx = Object.fromEntries(headers.map((header, i) => [header, i]));
+  return values.slice(1).filter((row) => row[idx.id]).map((row) => {
+    let detail = {};
+    try {
+      detail = JSON.parse(String(row[idx.detail] || "{}"));
+    } catch (err) {
+      console.warn("Detail katalog tidak valid untuk " + row[idx.id], err);
+    }
+    let sizes = [];
+    try {
+      sizes = JSON.parse(String(row[idx.sz] || "[]"));
+    } catch (err) {
+      sizes = String(row[idx.sz] || "")
+        .split(/[|,]/)
+        .map((size) => size.trim())
+        .filter(Boolean);
+    }
+    return {
+      id: String(row[idx.id]),
+      design: String(row[idx.design] || ""),
+      n: String(row[idx.n] || ""),
+      c: String(row[idx.c] || ""),
+      price:
+        row[idx.price] === "" || row[idx.price] == null
+          ? null
+          : Number(row[idx.price]),
+      tag: String(row[idx.tag] || ""),
+      po: Number(row[idx.po]) ? 1 : 0,
+      sz: sizes,
+      img: String(row[idx.img] || ""),
+      spec: String(row[idx.spec] || ""),
+      ex: String(row[idx.ex] || ""),
+      bk: String(row[idx.bk] || ""),
+      detail: detail,
+    };
+  });
+}
+
+function catalogManaged_() {
+  return (
+    PropertiesService.getScriptProperties().getProperty("CATALOG_MANAGED") ===
+      "true" || getCatalogSheet_().getLastRow() > 1
+  );
+}
+
+function seedCatalog_(items) {
+  if (catalogManaged_() || !Array.isArray(items)) return;
+  items.forEach((product) => upsertCatalog_({ product: product }));
+  PropertiesService.getScriptProperties().setProperty(
+    "CATALOG_MANAGED",
+    "true",
+  );
+}
+
+function adminSecret_() {
+  const properties = PropertiesService.getScriptProperties();
+  let secret = properties.getProperty("ADMIN_SESSION_SECRET");
+  if (!secret) {
+    secret = Utilities.getUuid() + Utilities.getUuid();
+    properties.setProperty("ADMIN_SESSION_SECRET", secret);
+  }
+  return secret;
+}
+
+function adminToken_(issuedAt) {
+  const value = String(issuedAt);
+  const signature = Utilities.base64EncodeWebSafe(
+    Utilities.computeHmacSha256Signature(value, adminSecret_()),
+  );
+  return value + "." + signature;
+}
+
+function validAdminToken_(token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 2) return false;
+  const issuedAt = Number(parts[0]);
+  const now = Date.now();
+  if (
+    !Number.isFinite(issuedAt) ||
+    issuedAt > now + 60 * 1000 ||
+    now - issuedAt > ADMIN_SESSION_TTL_MS
+  )
+    return false;
+  return parts[1] === adminToken_(issuedAt).split(".")[1];
+}
+
+function adminLogin_(data) {
+  if (
+    String(data.username || "") !== ADMIN_USERNAME ||
+    String(data.password || "") !== ADMIN_PASSWORD
+  )
+    return json_({ ok: false, err: "Username atau password admin salah." });
+  return json_({
+    ok: true,
+    token: adminToken_(Date.now()),
+    expiresIn: ADMIN_SESSION_TTL_MS,
+  });
+}
+
+function requireAdmin_(token) {
+  if (!validAdminToken_(token))
+    throw new Error("Sesi admin tidak valid atau kedaluwarsa. Silakan login kembali.");
+}
+
+function dateTimeText_(value) {
+  const date = value instanceof Date ? value : value ? new Date(value) : null;
+  return date && !isNaN(date.getTime())
+    ? Utilities.formatDate(
+        date,
+        Session.getScriptTimeZone(),
+        "yyyy-MM-dd'T'HH:mm",
+      )
+    : null;
+}
+
+function dateOnlyText_(value) {
+  const date = value instanceof Date ? value : value ? new Date(value) : null;
+  return date && !isNaN(date.getTime())
+    ? Utilities.formatDate(date, Session.getScriptTimeZone(), "yyyy-MM-dd")
+    : null;
+}
+
+function adminOrders_() {
+  const sh = getSheet_();
+  migrateHeaders();
+  const values = sh.getDataRange().getValues();
+  if (values.length < 2) return [];
+  const headers = values[0].map(String);
+  const idx = Object.fromEntries(headers.map((header, i) => [header, i]));
+  return values
+    .slice(1)
+    .filter((row) => row[idx.kode_order])
+    .map((row) => {
+      const read = (key) => (idx[key] == null ? "" : row[idx[key]]);
+      const qty = Number(read("jumlah")) || 1;
+      const product = String(read("produk") || "Produk");
+      const size = String(read("ukuran") || "-");
+      const color = String(read("warna") || "-");
+      const courier = String(read("ekspedisi") || "").trim();
+      const tracking = String(read("nomor_resi") || "").trim();
+      return {
+        code: String(read("kode_order")),
+        name: String(read("nama") || ""),
+        whatsapp: String(read("whatsapp") || ""),
+        city: String(read("kota") || ""),
+        product: product,
+        item: qty + "x " + product + " (" + size + ", " + color + ")",
+        qty: qty,
+        unitPrice: Number(read("harga_satuan")) || 0,
+        total: Number(read("total_harga")) || 0,
+        E: Math.max(0, Math.min(5, Number(read("status_index")) || 0)),
+        t: [
+          dateTimeText_(read("order_masuk_at")) || dateTimeText_(read("created_at")),
+          dateTimeText_(read("desain_at")),
+          dateTimeText_(read("sablon_at")),
+          dateTimeText_(read("qc_at")),
+          dateTimeText_(read("dikirim_at")),
+          dateTimeText_(read("diterima_at")),
+        ],
+        p: [
+          Boolean(String(read("foto_desain_url") || "").trim()),
+          Boolean(String(read("foto_sablon_url") || "").trim()),
+          Boolean(String(read("foto_qc_url") || "").trim()),
+        ],
+        est: dateOnlyText_(read("estimasi_selesai")),
+        ship: [courier, tracking].filter(Boolean).join(" · "),
+        courier: courier,
+        tracking: tracking,
+        arr: dateOnlyText_(read("estimasi_tiba")),
+        paymentStatus: String(read("status_pembayaran") || "Menunggu Pembayaran"),
+        note: String(read("catatan_admin") || ""),
+        updatedAt: dateTimeText_(read("updated_at")),
+      };
+    })
+    .reverse();
+}
+
+function sheetText_(value, maxLength) {
+  let text = String(value == null ? "" : value)
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, "")
+    .trim()
+    .slice(0, maxLength || 1000);
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  return text;
+}
+
+function parseSheetDate_(value) {
+  const text = String(value || "").trim();
+  if (!text) return "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text))
+    throw new Error("Tanggal harus menggunakan format YYYY-MM-DD.");
+  const date = new Date(text + "T12:00:00");
+  if (isNaN(date.getTime())) throw new Error("Tanggal tidak valid.");
+  return date;
+}
+
+function updateOrder_(data) {
+  const code = String(data.kode || data.code || "").trim().toUpperCase();
+  const stage = Number(data.E);
+  if (!/^PO-[A-Z0-9-]+$/.test(code))
+    throw new Error("Kode pesanan tidak valid.");
+  if (!Number.isInteger(stage) || stage < 0 || stage > 5)
+    throw new Error("Tahap pesanan harus berupa angka 0–5.");
+  const sh = getSheet_();
+  migrateHeaders();
+  const values = sh.getDataRange().getValues();
+  const headers = values[0].map(String);
+  const idx = Object.fromEntries(headers.map((header, i) => [header, i]));
+  const rowIndex = values.findIndex(
+    (row, index) =>
+      index > 0 && String(row[idx.kode_order] || "").trim().toUpperCase() === code,
+  );
+  if (rowIndex < 1) throw new Error("Pesanan " + code + " tidak ditemukan.");
+  const rowNumber = rowIndex + 1;
+  const read = (key) => (idx[key] == null ? "" : values[rowIndex][idx[key]]);
+  const now = new Date();
+  const ship = String(data.ship || "");
+  const courier = String(data.courier || "").trim();
+  const tracking = String(data.tracking || "").trim();
+  const shipParts = ship.split(/\s*[·|]\s*/);
+  const hasShippingPayload = ["ship", "courier", "tracking"].some((key) =>
+    Object.prototype.hasOwnProperty.call(data, key),
+  );
+  const savedCourier = hasShippingPayload
+    ? courier || shipParts[0] || ""
+    : String(read("ekspedisi") || "").trim();
+  const savedTracking = hasShippingPayload
+    ? tracking || shipParts.slice(1).join(" · ")
+    : String(read("nomor_resi") || "").trim();
+  if (stage === 4 && (!savedCourier.trim() || !savedTracking.trim()))
+    throw new Error("Tahap Dikirim mewajibkan nama ekspedisi dan nomor resi.");
+  const requestedEst = data.est ? parseSheetDate_(data.est) : null;
+  const requestedArr = data.arr ? parseSheetDate_(data.arr) : "";
+  const allowedPaymentStatuses = [
+    "Menunggu Pembayaran",
+    "DP",
+    "Lunas",
+    "Pembayaran Ditolak",
+  ];
+  if (
+    Object.prototype.hasOwnProperty.call(data, "paymentStatus") &&
+    !allowedPaymentStatuses.includes(String(data.paymentStatus || ""))
+  )
+    throw new Error("Status pembayaran tidak valid.");
+  const set = (key, value) => {
+    if (idx[key] != null) sh.getRange(rowNumber, idx[key] + 1).setValue(value);
+  };
+  const previousStage = Number(read("status_index")) || 0;
+  const stageNames = [
+    "Menunggu status",
+    "1 - Antrean Desain",
+    "2 - Proses Sablon",
+    "3 - QC & Finishing",
+    "4 - Dikirim",
+    "5 - Selesai",
+  ];
+  const timestampColumns = [
+    "order_masuk_at",
+    "desain_at",
+    "sablon_at",
+    "qc_at",
+    "dikirim_at",
+    "diterima_at",
+  ];
+  set("status_index", stage);
+  set("status", stageNames[stage]);
+  if (
+    stage !== previousStage &&
+    !read(timestampColumns[stage])
+  )
+    set(timestampColumns[stage], now);
+  let estimatedCompletion = read("estimasi_selesai");
+  if (!estimatedCompletion) {
+    const orderDate =
+      read("order_masuk_at") || read("created_at") || now;
+    const start = orderDate instanceof Date ? orderDate : new Date(orderDate);
+    if (!isNaN(start.getTime())) {
+      estimatedCompletion = new Date(start.getTime() + 4 * 86400000);
+      set("estimasi_selesai", estimatedCompletion);
+    }
+  }
+  set("ekspedisi", sheetText_(savedCourier, 100));
+  set("nomor_resi", sheetText_(savedTracking, 150));
+  set(
+    "estimasi_selesai",
+    requestedEst || estimatedCompletion,
+  );
+  if (Object.prototype.hasOwnProperty.call(data, "arr"))
+    set("estimasi_tiba", requestedArr);
+  const photoColumns = ["foto_desain_url", "foto_sablon_url", "foto_qc_url"];
+  if (Array.isArray(data.p)) {
+    photoColumns.forEach((column, i) => {
+      if (data.p[i] === false || data.p[i] === 0 || data.p[i] === "0") {
+        set(column, "");
+      } else if (
+        (data.p[i] === true || data.p[i] === 1 || data.p[i] === "1") &&
+        !read(column)
+      ) {
+        set(column, "1");
+      }
+    });
+  }
+  if (Object.prototype.hasOwnProperty.call(data, "paymentStatus"))
+    set("status_pembayaran", sheetText_(data.paymentStatus || "", 80));
+  if (Object.prototype.hasOwnProperty.call(data, "note"))
+    set("catatan_admin", sheetText_(data.note || "", 1000));
+  set("updated_at", now);
+  const updated = adminOrders_().find((order) => order.code === code);
+  if (!updated) throw new Error("Pesanan tersimpan, tetapi respons terbaru tidak dapat dibaca.");
+  return updated;
+}
+
+function upsertCatalog_(data) {
+  const product = data.product || data;
+  const id = sheetText_(product.id, 100);
+  const name = sheetText_(product.n, 160);
+  if (!id || !name) throw new Error("ID dan nama produk wajib diisi.");
+  const price =
+    product.price === "" || product.price == null
+      ? ""
+      : Number(product.price);
+  if (price !== "" && (!Number.isFinite(price) || price < 0))
+    throw new Error("Harga harus kosong atau angka nol ke atas.");
+  seedCatalog_(data.seed);
+  const sh = getCatalogSheet_();
+  const values = sh.getDataRange().getValues();
+  const headers = values[0].map(String);
+  const idx = Object.fromEntries(headers.map((header, i) => [header, i]));
+  const rowIndex = values.findIndex(
+    (row, index) => index > 0 && String(row[idx.id]) === id,
+  );
+  const item = {
+    id: id,
+    design: sheetText_(product.design, 160),
+    n: name,
+    c: sheetText_(product.c, 80),
+    price: price,
+    tag: sheetText_(product.tag, 100),
+    po: Number(product.po) ? 1 : 0,
+    sz: JSON.stringify(
+      Array.isArray(product.sz)
+        ? product.sz.map((size) => sheetText_(size, 20)).filter(Boolean)
+        : String(product.sz || "")
+            .split(/[|,]/)
+            .map((size) => sheetText_(size, 20))
+            .filter(Boolean),
+    ),
+    img: sheetText_(product.img, 500),
+    spec: sheetText_(product.spec, 1000),
+    ex: sheetText_(product.ex, 500),
+    bk: sheetText_(product.bk, 500),
+    detail: JSON.stringify(
+      product.detail && typeof product.detail === "object"
+        ? product.detail
+        : {},
+    ),
+    updated_at: new Date(),
+  };
+  const row = headers.map((header) =>
+    Object.prototype.hasOwnProperty.call(item, header) ? item[header] : "",
+  );
+  if (rowIndex > 0)
+    sh.getRange(rowIndex + 1, 1, 1, row.length).setValues([row]);
+  else sh.appendRow(row);
+  PropertiesService.getScriptProperties().setProperty(
+    "CATALOG_MANAGED",
+    "true",
+  );
+  return getCatalog_();
+}
+
+function deleteCatalog_(idValue, seed) {
+  const id = String(idValue || "").trim();
+  if (!id) throw new Error("ID produk wajib diisi.");
+  seedCatalog_(seed);
+  const sh = getCatalogSheet_();
+  const values = sh.getDataRange().getValues();
+  const headers = values[0].map(String);
+  const idColumn = headers.indexOf("id");
+  const rowIndex = values.findIndex(
+    (row, index) => index > 0 && String(row[idColumn]) === id,
+  );
+  if (rowIndex < 1) throw new Error("Produk " + id + " tidak ditemukan.");
+  sh.deleteRow(rowIndex + 1);
+  return getCatalog_();
+}
+
 function doGet(e) {
   try {
+    const action = String((e && e.parameter && e.parameter.action) || "");
+    if (action === "catalog")
+      return json_({
+        ok: true,
+        catalog: getCatalog_(),
+        managed: catalogManaged_(),
+      });
+    if (action === "orders" || action === "listOrders") {
+      requireAdmin_(e.parameter.token);
+      return json_({ ok: true, orders: adminOrders_() });
+    }
     const kode = String((e && e.parameter && e.parameter.kode) || "")
       .trim()
       .toUpperCase();
@@ -473,10 +921,41 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  let data;
+  try {
+    data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+  } catch (err) {
+    return json_({ ok: false, err: "Isi permintaan harus berupa JSON yang valid." });
+  }
+  if (data.action === "adminLogin") return adminLogin_(data);
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(20000);
-    const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (data.action === "orders" || data.action === "listOrders") {
+      requireAdmin_(data.token);
+      return json_({ ok: true, orders: adminOrders_() });
+    }
+    if (data.action === "updateOrder") {
+      requireAdmin_(data.token);
+      const order = updateOrder_(data);
+      return json_({ ok: true, o: order });
+    }
+    if (data.action === "upsertCatalog") {
+      requireAdmin_(data.token);
+      return json_({
+        ok: true,
+        catalog: upsertCatalog_(data),
+        managed: true,
+      });
+    }
+    if (data.action === "deleteCatalog") {
+      requireAdmin_(data.token);
+      return json_({
+        ok: true,
+        catalog: deleteCatalog_(data.id, data.seed),
+        managed: true,
+      });
+    }
     if (data.action === "lookup") {
       const query = String(data.query || "").trim();
       if (!query)
@@ -548,9 +1027,13 @@ function doPost(e) {
       "X.06CLUB": 0,
     };
     const product = String(data.produk).trim();
-    const unitPrice = Object.prototype.hasOwnProperty.call(prices, product)
-      ? prices[product]
-      : 0;
+    const catalogPrice = getCatalog_().find((item) => item.n === product);
+    const unitPrice =
+      catalogPrice != null
+        ? Number(catalogPrice.price) || 0
+        : Object.prototype.hasOwnProperty.call(prices, product)
+          ? prices[product]
+          : 0;
     const total = unitPrice * qty;
     const sh = getSheet_();
     const columnCount = sh.getLastColumn();
@@ -615,6 +1098,9 @@ function doPost(e) {
       catatan_seller: sellerNote,
       maps_url: mapsUrl,
       metode_pembayaran: paymentMethod,
+      status_pembayaran: "Menunggu Pembayaran",
+      catatan_admin: "",
+      updated_at: now,
     };
     const headers = sh
       .getRange(1, 1, 1, sh.getLastColumn())
@@ -674,4 +1160,71 @@ function isValidMapsUrl_(value) {
   const googleHost = host === "google.com" || host === "www.google.com";
   if (host === "maps.app.goo.gl") return true;
   return (googleHost || host === "goo.gl") && /^\/maps(?:\/|$)/i.test(path);
+}
+
+function onEdit(e) {
+  if (!e || !e.range) return;
+  const sh = e.range.getSheet();
+  if (sh.getName() !== ORDERS_SHEET || e.range.getRow() < 2) return;
+  const headers = sh
+    .getRange(1, 1, 1, sh.getLastColumn())
+    .getValues()[0]
+    .map(String);
+  const editedColumns = [];
+  for (
+    let column = e.range.getColumn();
+    column < e.range.getColumn() + e.range.getNumColumns();
+    column++
+  )
+    editedColumns.push(column);
+  const statusIndexColumn = headers.indexOf("status_index") + 1;
+  const statusColumn = headers.indexOf("status") + 1;
+  const touchedStatus =
+    editedColumns.includes(statusIndexColumn) ||
+    editedColumns.includes(statusColumn);
+  const touchedShipping = ["ekspedisi", "nomor_resi"].some((name) =>
+    editedColumns.includes(headers.indexOf(name) + 1),
+  );
+  if (!touchedStatus && !touchedShipping) return;
+  if (touchedStatus && (!statusIndexColumn || !statusColumn)) return;
+
+  const stageNames = [
+    "Menunggu status",
+    "1 - Antrean Desain",
+    "2 - Proses Sablon",
+    "3 - QC & Finishing",
+    "4 - Dikirim",
+    "5 - Selesai",
+  ];
+  const timestampColumns = [
+    "order_masuk_at",
+    "desain_at",
+    "sablon_at",
+    "qc_at",
+    "dikirim_at",
+    "diterima_at",
+  ];
+  const updatedAtColumn = headers.indexOf("updated_at") + 1;
+  for (
+    let row = e.range.getRow();
+    row < e.range.getRow() + e.range.getNumRows();
+    row++
+  ) {
+    const now = new Date();
+    if (touchedStatus) {
+      let stage = Number(sh.getRange(row, statusIndexColumn).getValue());
+      if (editedColumns.includes(statusColumn)) {
+        const label = String(sh.getRange(row, statusColumn).getValue());
+        const labelIndex = stageNames.indexOf(label);
+        if (labelIndex >= 0) stage = labelIndex;
+        if (statusIndexColumn) sh.getRange(row, statusIndexColumn).setValue(stage);
+      }
+      if (!Number.isInteger(stage) || stage < 0 || stage > 5) continue;
+      if (editedColumns.includes(statusIndexColumn))
+        sh.getRange(row, statusColumn).setValue(stageNames[stage]);
+      const timestampColumn = headers.indexOf(timestampColumns[stage]) + 1;
+      if (timestampColumn) sh.getRange(row, timestampColumn).setValue(now);
+    }
+    if (updatedAtColumn) sh.getRange(row, updatedAtColumn).setValue(now);
+  }
 }
