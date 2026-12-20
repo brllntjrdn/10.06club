@@ -10,7 +10,7 @@ const path = require("node:path");
 
 const PORT = 3000;
 const GAS_URL =
-  "https://script.google.com/macros/s/AKfycbwe8tnKp_D7vhEsXzorRFKZ75LEm_LTDK24KEfhvmcZjSStC1QbMr-0yj3EFMg-H8Lb/exec";
+  "https://script.google.com/macros/s/AKfycbw00lAoEcAsGBPX-kXYLUKCtWokQPhVvRv6jnFENnlcaRrY9WIGgG3VGX9R3HaQjirh/exec";
 const ROOT = __dirname;
 
 const mime = {
