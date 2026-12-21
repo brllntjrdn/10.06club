@@ -1653,9 +1653,31 @@
           #080809ed;
       }
       .admin-login {
+        position: relative;
         display: grid;
         gap: 16px;
         padding: 38px;
+      }
+      .admin-login-close {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #b8b8bf;
+        cursor: pointer;
+        font-size: 24px;
+        line-height: 1;
+      }
+      .admin-login-close:hover,
+      .admin-login-close:focus-visible {
+        background: #2a2a2f;
+        color: #fff;
       }
       .admin-login h2 {
         margin: 0;
@@ -2836,6 +2858,15 @@
     <dialog id="dlg"><div class="dg" id="dgc"></div></dialog>
     <dialog id="admin-login-dialog" class="admin-login-dialog">
       <form class="admin-login" id="admin-login-form">
+        <button
+          type="button"
+          class="admin-login-close"
+          id="admin-login-close"
+          aria-label="Tutup login"
+          title="Tutup"
+        >
+          ×
+        </button>
         <h2>10.06 CLUB</h2>
         <p class="admin-subtitle">LOGIN</p>
         <label for="admin-username"
@@ -4066,6 +4097,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
         event.preventDefault();
         openAdmin();
       };
+      $("#admin-login-close").onclick = () => {
+        $("#admin-login-error").textContent = "";
+        $("#admin-login-dialog").close();
+      };
       $("#admin-password-toggle").onclick = () => {
         const input = $("#admin-password");
         const showPassword = input.type === "password";
@@ -4721,6 +4756,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
               result.err ||
                 "Apps Script versi lama belum mendukung upsertCatalog. Perbarui Code.gs dan deploy New version.",
             );
+          if (!result.catalog.some((item) => item.id === product.id))
+            throw new Error(
+              `Apps Script tidak mengembalikan produk ${product.id}. Periksa tab Catalog dan deploy Code.gs versi terbaru.`,
+            );
           catalogManaged = Boolean(result.managed);
           applyCatalog(result.catalog);
           writeCatalogCache(result.catalog);
@@ -4768,6 +4807,10 @@ ${paymentInstructions}${confirmationNote}${confirmationMap}
                 throw new Error(
                   result.err ||
                     "Apps Script versi lama belum mendukung deleteCatalog. Perbarui Code.gs dan deploy New version.",
+                );
+              if (result.catalog.some((item) => item.id === id))
+                throw new Error(
+                  `Apps Script belum menghapus produk ${id} dari katalog.`,
                 );
               catalogManaged = Boolean(result.managed);
               applyCatalog(result.catalog);

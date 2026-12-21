@@ -789,11 +789,15 @@ function upsertCatalog_(data) {
   if (rowIndex > 0)
     sh.getRange(rowIndex + 1, 1, 1, row.length).setValues([row]);
   else sh.appendRow(row);
+  SpreadsheetApp.flush();
   PropertiesService.getScriptProperties().setProperty(
     "CATALOG_MANAGED",
     "true",
   );
-  return getCatalog_();
+  const catalog = getCatalog_();
+  if (!catalog.some((item) => item.id === id))
+    throw new Error("Produk " + id + " tersimpan tetapi tidak terbaca kembali.");
+  return catalog;
 }
 
 function deleteCatalog_(idValue, seed) {
@@ -809,7 +813,11 @@ function deleteCatalog_(idValue, seed) {
   );
   if (rowIndex < 1) throw new Error("Produk " + id + " tidak ditemukan.");
   sh.deleteRow(rowIndex + 1);
-  return getCatalog_();
+  SpreadsheetApp.flush();
+  const catalog = getCatalog_();
+  if (catalog.some((item) => item.id === id))
+    throw new Error("Produk " + id + " belum terhapus dari katalog.");
+  return catalog;
 }
 
 function doGet(e) {
